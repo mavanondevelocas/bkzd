@@ -140,3 +140,40 @@ export function indexesEqual(expected, actual) {
   const { generatedAt: _b, ...rhs } = actual;
   return JSON.stringify(lhs) === JSON.stringify(rhs);
 }
+
+/** CLI entry point. */
+export async function main(argv = process.argv.slice(2)) {
+  const check = argv.includes('--check');
+  const timeArg = argv.find((arg) => arg.startsWith('--generated-at='));
+  const generatedAt = timeArg ? timeArg.slice('--generated-at='.length) : undefined;
+  const index = await buildIndex(DEFAULT_ROOT, generatedAt);
+  const indexPath = indexPathFor(DEFAULT_ROOT);
+
+  if (check) {
+    if (!existsSync(indexPath)) {
+      throw new Error(`Index not found: ${indexPath}`);
+    }
+    const current = JSON.parse(await readFile(indexPath, 'utf8'));
+    if (!indexesEqual(index, current)) {
+      throw new Error('content/index.json is out of date; run node scripts/build-index.mjs');
+    }
+    return { ok: true, index, mode: 'check' };
+  }
+
+  await mkdir(path.dirname(indexPath), { recursive: true });
+  await writeFile(indexPath, `${JSON.stringify(index, null, 2)}\n`, 'utf8');
+  return { ok: true, index, mode: 'write' };
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main()
+    .then(({ index }) => {
+      console.log(
+        `Indexed ${index.count} document(s), skipped ${index.skipped} unparseable name(s) -> content/index.json`,
+      );
+    })
+    .catch((error) => {
+      console.error(error instanceof Error ? error.message : error);
+      process.exitCode = 1;
+    });
+}
