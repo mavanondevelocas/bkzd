@@ -36,3 +36,71 @@ const indexPathFor = (root) => path.join(root, 'content', 'index.json');
  * @param {{ files: Array<{ originalName: string, path: string, bytes: number, sha256: string, encoding: string }> }} manifest
  * @param {(entry: object) => Promise<string>} readBody
  */
+export async function buildIndexData(manifest, readBody) {
+  if (!manifest || !Array.isArray(manifest.files)) {
+    throw new Error('Invalid manifest: files array is required');
+  }
+
+  const items = [];
+  const diagnostics = [];
+  const seenIds = new Map();
+
+  for (const entry of manifest.files) {
+    const check = tryParseFileName(entry.originalName);
+    if (!check.ok) {
+      diagnostics.push({ path: entry.path, fileName: entry.originalName, reason: check.error });
+      continue;
+    }
+    const buffer = await readBody(entry);
+    assertUtf8(buffer, entry.path);
+    if (buffer.length !== entry.bytes || sha256(buffer) !== entry.sha256) {
+      throw new Error(`Manifest hash/size mismatch for ${entry.path}`);
+    }
+
+    const record = buildMetadata(entry, new TextDecoder('utf-8', { fatal: true }).decode(buffer));
+    assertMetadataShape(record);
+    const prior = seenIds.get(record.id);
+    if (prior) {
+      record.id = `${record.id}-2`;
+      let suffix = 3;
+      while (seenIds.has(record.id)) {
+        record.id = `${prior.base}-${suffix++}`;
+      }
+      diagnostics.push({
+        path: entry.path,
+        fileName: entry.originalName,
+        reason: `Duplicate id base "${prior.base}", assigned "${record.id}"`,
+      });
+    }
+    seenIds.set(record.id, { base: prior ? prior.base : record.id });
+    items.push(record);
+  }
+
+  const byYear = {};
+  const byChannel = {};
+  const bySource = {};
+  for (const item of items) {
+    const yearKey = item.year === null ? 'unknown' : String(item.year);
+    byYear[yearKey] = (byYear[yearKey] ?? 0) + 1;
+    byChannel[item.channel] = (byChannel[item.channel] ?? 0) + 1;
+    bySource[item.source] = (bySource[item.source] ?? 0) + 1;
+  }
+
+  return {
+    version: INDEX_VERSION,
+    schemaVersion: SCHEMA_VERSION,
+    generatedAt: undefined,
+    encoding: ENCODING,
+    sourceManifest: SOURCE_DOCUMENT,
+    schema: 'config/metadata-schema.json',
+    count: items.length,
+    skipped: diagnostics.length,
+    facets: {
+      years: sortCounts(byYear),
+      channels: sortCounts(byChannel),
+      sources: sortCounts(bySource),
+    },
+    items,
+    diagnostics,
+  };
+}
