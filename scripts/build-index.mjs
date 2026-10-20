@@ -111,3 +111,32 @@ function sortCounts(counts) {
     Object.entries(counts).sort(([a, ca], [b, cb]) => (cb - ca) || (a < b ? -1 : a > b ? 1 : 0)),
   );
 }
+
+/**
+ * Build the index for a workspace root, reading raw files from disk.
+ * @param {string} root
+ * @param {string} [generatedAt]
+ */
+export async function buildIndex(root = DEFAULT_ROOT, generatedAt) {
+  const manifestPath = manifestPathFor(root);
+  if (!existsSync(manifestPath)) {
+    throw new Error(`Missing manifest: ${manifestPath}`);
+  }
+  const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
+  const data = await buildIndexData(manifest, (entry) =>
+    readFile(path.join(root, entry.path.split('/').join(path.sep))),
+  );
+  return { ...data, generatedAt: generatedAt ?? new Date().toISOString() };
+}
+
+/**
+ * Compare a generated index against an existing index file (ignoring timestamp).
+ * @param {object} expected
+ * @param {object} actual
+ */
+export function indexesEqual(expected, actual) {
+  if (!expected || !actual) return false;
+  const { generatedAt: _a, ...lhs } = expected;
+  const { generatedAt: _b, ...rhs } = actual;
+  return JSON.stringify(lhs) === JSON.stringify(rhs);
+}
