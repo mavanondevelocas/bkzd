@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bkzd.local/schemas/metadata-schema.json",
+  "title": "BKZD Content Metadata Schema",
+  "description": "Standardized metadata for archived Markdown documents parsed from <year><channel>：<topic>-<source>.md names and document titles.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "path",
+    "fileName",
+    "year",
+    "channel",
+    "topic",
+    "source",
+    "title",
+    "normalizedTitle",
+    "sourceDocument",
+    "bytes",
+    "sha256",
+    "encoding"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "description": "Stable slug derived from normalized channel, topic, source and year.",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "minLength": 1
+    },
+    "path": {
+      "type": "string",
+      "description": "Repository-relative POSIX path of the raw document.",
+      "pattern": "^content/raw/[^/]+\\.md$"
+    },
+    "fileName": {
+      "type": "string",
+      "description": "Original (unmodified) raw file name."
+    },
+    "year": {
+      "type": ["integer", "null"],
+      "description": "Four-digit year from the file name; null when unavailable.",
+      "minimum": 1900,
+      "maximum": 2100
+    },
+    "channel": {
+      "type": "string",
+      "description": "Normalized column/channel label.",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "topic": {
+      "type": "string",
+      "description": "Normalized topic from the file name.",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "source": {
+      "type": "string",
+      "description": "Normalized publisher/source from the final hyphen-delimited segment.",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "title": {
+      "type": "string",
+      "description": "Raw first title candidate from the document body, or empty when none.",
+      "maxLength": 500
+    },
+    "normalizedTitle": {
+      "type": "string",
+      "description": "Canonical title: derived from body title when present, otherwise composed from year/channel/topic/source.",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "titleOrigin": {
+      "type": "string",
+      "enum": ["body", "filename"]
+    },
+    "sourceDocument": {
+      "type": "string",
+      "const": "content/manifest.json"
+    },
+    "bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "encoding": {
+      "type": "string",
+      "const": "UTF-8"
+    }
+  }
+}
