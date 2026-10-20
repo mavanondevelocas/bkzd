@@ -104,3 +104,10 @@ export async function buildIndexData(manifest, readBody) {
     diagnostics,
   };
 }
+
+/** @param {Record<string, number>} counts */
+function sortCounts(counts) {
+  return Object.fromEntries(
+    Object.entries(counts).sort(([a, ca], [b, cb]) => (cb - ca) || (a < b ? -1 : a > b ? 1 : 0)),
+  );
+}
