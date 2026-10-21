@@ -98,3 +98,28 @@ export function normalizeField(text) {
  * that identifiers remain stable, collision-resistant and URL-safe.
  * @param {string} text
  */
+export function slugify(text) {
+  const normalized = normalizeField(text).toLowerCase();
+  let out = '';
+  for (const ch of normalized) {
+    if (/[a-z0-9]/u.test(ch)) {
+      out += ch;
+    } else if (ch === '-' || ch === ' ') {
+      if (!out.endsWith('-')) out += '-';
+    } else {
+      const hex = Buffer.from(ch, 'utf8').toString('hex');
+      out += `u-${hex}-`;
+    }
+  }
+  return out.replace(/-+/gu, '-').replace(/^-+|-+$/gu, '');
+}
+
+/**
+ * Replace full-width digits (FF10-FF19) with ASCII digits.
+ * @param {string} text
+ */
+export function normalizeDigits(text) {
+  return text.replace(/[\uFF10-\uFF19]/gu, (ch) =>
+    String.fromCharCode(ch.codePointAt(0) - 0xfee0),
+  );
+}
