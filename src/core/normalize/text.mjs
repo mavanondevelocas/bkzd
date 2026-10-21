@@ -69,3 +69,32 @@ export function collapseWhitespace(text) {
  * ASCII and punctuation aliases, and collapse whitespace.
  * @param {string} text
  */
+export function normalizeText(text) {
+  if (typeof text !== 'string') {
+    throw new TypeError('normalizeText expects a string');
+  }
+  let out = text.normalize(UNICODE_FORM).replace(INVISIBLE_PATTERN, '');
+  out = out.replace(/[\uFF01-\uFF5E]/gu, (ch) =>
+    String.fromCharCode(ch.codePointAt(0) - 0xfee0),
+  );
+  out = [...out].map((ch) => PUNCTUATION_MAP.get(ch) ?? ch).join('');
+  return collapseWhitespace(out);
+}
+
+/**
+ * Normalize a field used for identifiers or faceted grouping: normalize text,
+ * then collapse repeated separators and trim leading/trailing separators.
+ * @param {string} text
+ */
+export function normalizeField(text) {
+  return normalizeText(text)
+    .replace(/[-/]+/gu, '-')
+    .replace(/^-+|-+$/gu, '');
+}
+
+/**
+ * Convert arbitrary normalized text into an ASCII slug. CJK and other
+ * non-Latin characters are encoded via UTF-8 hex bytes prefixed with `u-` so
+ * that identifiers remain stable, collision-resistant and URL-safe.
+ * @param {string} text
+ */
