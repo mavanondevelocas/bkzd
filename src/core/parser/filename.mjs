@@ -87,3 +87,12 @@ export function tryParseFileName(fileName) {
     return { ok: false, error: error instanceof Error ? error.message : String(error) };
   }
 }
+
+/**
+ * Compose a canonical display title from parsed fields.
+ * @param {{ year: number | null, channel: string, topic: string, source: string }} parsed
+ */
+export function composeTitle(parsed) {
+  const lead = parsed.year ? `${parsed.year} ${parsed.channel}` : parsed.channel;
+  return `${lead}：${parsed.topic}-${parsed.source}`;
+}
