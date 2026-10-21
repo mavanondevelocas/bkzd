@@ -75,3 +75,15 @@ export function parseFileName(fileName) {
     },
   };
 }
+
+/**
+ * Non-throwing variant for batch processing / diagnostics.
+ * @param {string} fileName
+ */
+export function tryParseFileName(fileName) {
+  try {
+    return { ok: true, data: parseFileName(fileName) };
+  } catch (error) {
+    return { ok: false, error: error instanceof Error ? error.message : String(error) };
+  }
+}
