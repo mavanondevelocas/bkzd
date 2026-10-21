@@ -25,3 +25,53 @@ function assertString(value, label) {
  * @param {string} fileName e.g. `2026百度经验：大小单双回血攻略-网易食品.md`
  * @returns {{ year: number | null, channel: string, topic: string, source: string, raw: { fileName: string, year: string | null, channel: string, topic: string, source: string } }}
  */
+export function parseFileName(fileName) {
+  assertString(fileName, 'fileName');
+  if (!fileName.trim()) {
+    throw new Error('Cannot parse empty filename');
+  }
+
+  const stem = fileName.replace(MARKDOWN_EXTENSION, '');
+  // Normalize separator variants before matching so full-width colon/dash work.
+  const readable = normalizeText(normalizeDigits(stem));
+  const match = FILENAME_PATTERN.exec(readable);
+  if (!match) {
+    throw new Error(`Filename does not match <year><channel>：<topic>-<source>: ${fileName}`);
+  }
+
+  const [, rawYear, rawChannel, remainder] = match;
+  const splitAt = remainder.lastIndexOf('-');
+  if (splitAt <= 0) {
+    throw new Error(`Filename is missing a topic-source separator: ${fileName}`);
+  }
+
+  const topic = normalizeField(remainder.slice(0, splitAt));
+  const source = normalizeField(remainder.slice(splitAt + 1));
+  const channel = normalizeField(rawChannel);
+  if (!channel || !topic || !source) {
+    throw new Error(`Filename has an empty channel, topic or source: ${fileName}`);
+  }
+
+  let year = null;
+  if (rawYear) {
+    const numeric = Number(rawYear);
+    if (numeric < YEAR_RANGE.min || numeric > YEAR_RANGE.max) {
+      throw new Error(`Filename year is outside ${YEAR_RANGE.min}-${YEAR_RANGE.max}: ${fileName}`);
+    }
+    year = numeric;
+  }
+
+  return {
+    year,
+    channel,
+    topic,
+    source,
+    raw: {
+      fileName,
+      year: rawYear ?? null,
+      channel: normalizeText(rawChannel),
+      topic: normalizeText(remainder.slice(0, splitAt)),
+      source: normalizeText(remainder.slice(splitAt + 1)),
+    },
+  };
+}
