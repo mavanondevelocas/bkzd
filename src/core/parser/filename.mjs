@@ -17,3 +17,11 @@ function assertString(value, label) {
     throw new TypeError(`${label} must be a string`);
   }
 }
+
+/**
+ * Split a filename into year, channel, topic and source, applying Unicode,
+ * whitespace and punctuation normalization to each textual field.
+ *
+ * @param {string} fileName e.g. `2026百度经验：大小单双回血攻略-网易食品.md`
+ * @returns {{ year: number | null, channel: string, topic: string, source: string, raw: { fileName: string, year: string | null, channel: string, topic: string, source: string } }}
+ */
