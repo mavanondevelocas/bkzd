@@ -61,3 +61,9 @@ export function buildMetadata(entry, body) {
     encoding: ENCODING,
   };
 }
+
+/**
+ * Minimal structural validator for a metadata record (no JSON Schema runtime
+ * dependency). Used in tests and index generation for defensive checks.
+ * @param {Record<string, unknown>} record
+ */
