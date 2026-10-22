@@ -53,3 +53,12 @@ export function extractTitle(body) {
   }
   return plainCandidate === null ? null : plainCandidate.slice(0, MAX_TITLE_LENGTH);
 }
+
+/**
+ * Build the canonical normalized title: body title when it is usable,
+ * otherwise the composed filename title.
+ *
+ * @param {string} body
+ * @param {string} fallbackTitle
+ * @returns {{ title: string, normalizedTitle: string, titleOrigin: 'body' | 'filename' }}
+ */
