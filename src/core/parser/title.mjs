@@ -62,3 +62,22 @@ export function extractTitle(body) {
  * @param {string} fallbackTitle
  * @returns {{ title: string, normalizedTitle: string, titleOrigin: 'body' | 'filename' }}
  */
+export function resolveTitle(body, fallbackTitle) {
+  const bodyTitle = extractTitle(body);
+  if (bodyTitle) {
+    return {
+      title: bodyTitle,
+      normalizedTitle: normalizeField(bodyTitle).slice(0, MAX_TITLE_LENGTH),
+      titleOrigin: 'body',
+    };
+  }
+  const fallback = normalizeText(fallbackTitle);
+  if (!fallback) {
+    throw new Error('Cannot resolve title: both body and fallback title are empty');
+  }
+  return {
+    title: fallback,
+    normalizedTitle: normalizeField(fallback).slice(0, MAX_TITLE_LENGTH),
+    titleOrigin: 'filename',
+  };
+}
