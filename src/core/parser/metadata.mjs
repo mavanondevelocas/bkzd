@@ -16,3 +16,48 @@ export const SOURCE_DOCUMENT = 'content/manifest.json';
  * @param {{ originalName: string, path: string, bytes: number, sha256: string, encoding?: string }} entry
  * @param {string} body
  */
+export function buildMetadata(entry, body) {
+  if (!entry || typeof entry.originalName !== 'string' || typeof entry.path !== 'string') {
+    throw new TypeError('buildMetadata requires a manifest entry with originalName and path');
+  }
+  if (typeof body !== 'string') {
+    throw new TypeError('buildMetadata requires the decoded document body as a string');
+  }
+  if (entry.encoding && entry.encoding !== ENCODING) {
+    throw new Error(`Unsupported encoding ${entry.encoding} in ${entry.originalName}`);
+  }
+  if (typeof entry.sha256 !== 'string' || !/^[0-9a-f]{64}$/u.test(entry.sha256)) {
+    throw new Error(`Invalid sha256 digest in ${entry.originalName}`);
+  }
+  if (!Number.isInteger(entry.bytes) || entry.bytes < 0) {
+    throw new Error(`Invalid byte count in ${entry.originalName}`);
+  }
+
+  const parsed = parseFileName(entry.originalName);
+  const filenameTitle = composeTitle(parsed);
+  const titleInfo = resolveTitle(body, filenameTitle);
+  const id = slugify([
+    parsed.year ?? 'nd',
+    parsed.channel,
+    parsed.topic,
+    parsed.source,
+  ].join('-'));
+
+  return {
+    schemaVersion: SCHEMA_VERSION,
+    id,
+    path: entry.path,
+    fileName: entry.originalName,
+    year: parsed.year,
+    channel: parsed.channel,
+    topic: parsed.topic,
+    source: parsed.source,
+    title: titleInfo.title,
+    normalizedTitle: titleInfo.normalizedTitle,
+    titleOrigin: titleInfo.titleOrigin,
+    sourceDocument: SOURCE_DOCUMENT,
+    bytes: entry.bytes,
+    sha256: entry.sha256,
+    encoding: ENCODING,
+  };
+}
