@@ -28,3 +28,28 @@ export function cleanTitleLine(line) {
   text = text.replace(EVASIVE_SLASH_PATTERN, '');
   return normalizeText(text).replace(/\s*[-|]\s*$/u, '').trim();
 }
+
+/**
+ * Look for the first Markdown heading or non-empty plain-text line in the body.
+ * Returns `null` when no usable title can be extracted.
+ *
+ * @param {string} body
+ */
+export function extractTitle(body) {
+  if (typeof body !== 'string') {
+    throw new TypeError('extractTitle expects a string');
+  }
+  const lines = body.split(/\r\n|\r|\n/u);
+  let plainCandidate = null;
+
+  for (const line of lines) {
+    const heading = HEADING_PATTERN.exec(line);
+    const candidate = heading ? heading[1] : line.trim();
+    if (!candidate) continue;
+    const cleaned = cleanTitleLine(candidate);
+    if (!cleaned) continue;
+    if (heading) return cleaned.slice(0, MAX_TITLE_LENGTH);
+    if (plainCandidate === null) plainCandidate = cleaned;
+  }
+  return plainCandidate === null ? null : plainCandidate.slice(0, MAX_TITLE_LENGTH);
+}
