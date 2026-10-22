@@ -67,3 +67,35 @@ export function buildMetadata(entry, body) {
  * dependency). Used in tests and index generation for defensive checks.
  * @param {Record<string, unknown>} record
  */
+export function assertMetadataShape(record) {
+  const required = [
+    'schemaVersion', 'id', 'path', 'fileName', 'year', 'channel',
+    'topic', 'source', 'title', 'normalizedTitle', 'sourceDocument',
+    'bytes', 'sha256', 'encoding',
+  ];
+  for (const key of required) {
+    if (!(key in record)) throw new Error(`Missing metadata field: ${key}`);
+  }
+  if (record.schemaVersion !== SCHEMA_VERSION) throw new Error('Unsupported schemaVersion');
+  if (record.encoding !== ENCODING) throw new Error('Unsupported encoding');
+  if (record.sourceDocument !== SOURCE_DOCUMENT) throw new Error('Invalid sourceDocument');
+  if (typeof record.id !== 'string' || !/^[a-z0-9][a-z0-9-]*$/u.test(record.id)) {
+    throw new Error('Invalid metadata id');
+  }
+  if (typeof record.path !== 'string' || !/^content\/raw\/[^/]+\.md$/u.test(record.path)) {
+    throw new Error('Invalid metadata path');
+  }
+  if (record.year !== null && (!Number.isInteger(record.year) || record.year < 1900 || record.year > 2100)) {
+    throw new Error('Invalid metadata year');
+  }
+  for (const key of ['channel', 'topic', 'source', 'title', 'normalizedTitle']) {
+    if (typeof record[key] !== 'string' || !record[key].trim()) {
+      throw new Error(`Invalid metadata ${key}`);
+    }
+  }
+  if (!Number.isInteger(record.bytes) || record.bytes < 0) throw new Error('Invalid metadata bytes');
+  if (typeof record.sha256 !== 'string' || !/^[0-9a-f]{64}$/u.test(record.sha256)) {
+    throw new Error('Invalid metadata sha256');
+  }
+  return true;
+}
