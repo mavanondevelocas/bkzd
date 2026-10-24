@@ -33,3 +33,44 @@ export const DEFAULT_PIPELINE_CONFIG = Object.freeze({
   },
   logging: { level: 'info' },
 });
+
+/** Validate a pipeline config object and return a normalized copy. */
+export function validatePipelineConfig(config) {
+  if (!config || typeof config !== 'object' || Array.isArray(config)) {
+    throw new TypeError('Pipeline config must be an object');
+  }
+  if (config.version !== 1) {
+    throw new Error(`Unsupported pipeline config version: ${config.version}`);
+  }
+  const merged = {
+    version: 1,
+    paths: { ...DEFAULT_PIPELINE_CONFIG.paths, ...(config.paths ?? {}) },
+    output: { ...DEFAULT_PIPELINE_CONFIG.output, ...(config.output ?? {}) },
+    validation: { ...DEFAULT_PIPELINE_CONFIG.validation, ...(config.validation ?? {}) },
+    logging: { ...DEFAULT_PIPELINE_CONFIG.logging, ...(config.logging ?? {}) },
+    encoding: config.encoding ?? DEFAULT_PIPELINE_CONFIG.encoding,
+  };
+
+  if (merged.encoding !== 'UTF-8') {
+    throw new Error(`Unsupported encoding in pipeline config: ${merged.encoding}`);
+  }
+  for (const key of ['manifest', 'index', 'rawDir']) {
+    if (typeof merged.paths[key] !== 'string' || !merged.paths[key].length) {
+      throw new Error(`Invalid path config: paths.${key}`);
+    }
+  }
+  if (!Number.isInteger(merged.output.indent) || merged.output.indent < 0 || merged.output.indent > 8) {
+    throw new Error('Invalid output.indent (expected integer 0..8)');
+  }
+  if (!['path', 'id', 'fileName'].includes(merged.output.itemOrder)) {
+    throw new Error(`Invalid output.itemOrder: ${merged.output.itemOrder}`);
+  }
+  if (merged.output.facetOrder !== 'count-desc-name-asc') {
+    throw new Error(`Invalid output.facetOrder: ${merged.output.facetOrder}`);
+  }
+  if (!Number.isInteger(merged.validation.maxDocuments) || merged.validation.maxDocuments < 1) {
+    throw new Error('Invalid validation.maxDocuments');
+  }
+  assertLogLevel(merged.logging.level);
+  return merged;
+}
