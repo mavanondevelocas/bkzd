@@ -74,3 +74,15 @@ export function validatePipelineConfig(config) {
   assertLogLevel(merged.logging.level);
   return merged;
 }
+
+/** Load config from disk, or use defaults when the file does not exist. */
+export async function loadPipelineConfig(configPath = DEFAULT_CONFIG_PATH) {
+  let raw;
+  try {
+    raw = await readFile(configPath, 'utf8');
+  } catch (error) {
+    if (error.code === 'ENOENT') return structuredClone(DEFAULT_PIPELINE_CONFIG);
+    throw error;
+  }
+  return validatePipelineConfig(JSON.parse(raw));
+}
