@@ -36,3 +36,40 @@ export function resolveSafePath(root, relPath) {
   }
   return path.resolve(root, ...segments);
 }
+
+/**
+ * Node.js filesystem adapter rooted at a workspace directory.
+ * @param {string} root
+ */
+export function createNodeFileSystem(root) {
+  if (typeof root !== 'string' || !root.trim()) {
+    throw new TypeError('createNodeFileSystem requires a root directory');
+  }
+  const absRoot = path.resolve(root);
+
+  return {
+    kind: 'node-fs',
+    root: absRoot,
+    exists(relPath) {
+      return existsSync(resolveSafePath(absRoot, relPath));
+    },
+    async readFile(relPath) {
+      return readFile(resolveSafePath(absRoot, relPath));
+    },
+    async readDir(relPath) {
+      const dirents = await readdir(resolveSafePath(absRoot, relPath), { withFileTypes: true });
+      return dirents
+        .filter((dirent) => dirent.isFile())
+        .map((dirent) => dirent.name)
+        .sort(compareNames);
+    },
+    async writeFile(relPath, data) {
+      const target = resolveSafePath(absRoot, relPath);
+      await mkdir(path.dirname(target), { recursive: true });
+      await writeFile(target, data);
+    },
+    async makeDir(relPath) {
+      await mkdir(resolveSafePath(absRoot, relPath), { recursive: true });
+    },
+  };
+}
