@@ -20,3 +20,30 @@ export function assertLogLevel(level) {
   }
   return level;
 }
+
+/**
+ * Create a logger writing to an arbitrary sink, or collecting records.
+ * @param {{ level?: string, sink?: { debug?: Function, info?: Function, warn?: Function, error?: Function }, records?: Array<{ level: string, message: string }> }} [options]
+ */
+export function createLogger(options = {}) {
+  const level = assertLogLevel(options.level ?? 'info');
+  const threshold = LOG_LEVELS[level];
+  const sink = options.sink ?? console;
+  const records = options.records ?? [];
+
+  const emit = (name, message) => {
+    if (LOG_LEVELS[name] > threshold) return;
+    records.push({ level: name, message });
+    const fn = sink[name];
+    if (typeof fn === 'function') fn(`[${name}] ${message}`);
+  };
+
+  return {
+    level,
+    records,
+    debug: (message) => emit('debug', message),
+    info: (message) => emit('info', message),
+    warn: (message) => emit('warn', message),
+    error: (message) => emit('error', message),
+  };
+}
