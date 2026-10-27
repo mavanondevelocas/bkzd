@@ -47,3 +47,13 @@ export function createLogger(options = {}) {
     error: (message) => emit('error', message),
   };
 }
+
+/** Console logger with level filtering. */
+export function createConsoleLogger(level = 'info') {
+  return createLogger({ level });
+}
+
+/** Silent logger that still records messages in memory. */
+export function createMemoryLogger(level = 'debug') {
+  return createLogger({ level, sink: {} });
+}
