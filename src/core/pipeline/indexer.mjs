@@ -15,3 +15,19 @@ export function sortCounts(counts) {
     Object.entries(counts).sort(([a, ca], [b, cb]) => (cb - ca) || compareNames(a, b)),
   );
 }
+
+/**
+ * Sort metadata records by a configurable key with a deterministic tiebreaker.
+ * @param {Array<object>} items
+ * @param {'path' | 'id' | 'fileName'} order
+ */
+export function sortItems(items, order = 'path') {
+  const key = ['path', 'id', 'fileName'].includes(order) ? order : 'path';
+  return [...items].sort((a, b) => compareNames(a[key], b[key]) || compareNames(a.path, b.path));
+}
+
+/**
+ * Assemble the complete index payload.
+ * @param {{ records: Array<object>, diagnostics: Array<object> }} parsed
+ * @param {object} config
+ */
