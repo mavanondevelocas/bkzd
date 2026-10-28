@@ -31,3 +31,52 @@ export function sortItems(items, order = 'path') {
  * @param {{ records: Array<object>, diagnostics: Array<object> }} parsed
  * @param {object} config
  */
+export function buildIndexPayload(parsed, config) {
+  const output = config?.output ?? {};
+  const seenIds = new Map();
+  const records = [];
+
+  for (const record of parsed.records) {
+    const resolved = assignUniqueId(record.id, seenIds);
+    if (resolved.duplicateOf) {
+      parsed.diagnostics.push({
+        path: record.path,
+        fileName: record.fileName,
+        reason: `Duplicate id base "${resolved.duplicateOf}", assigned "${resolved.id}"`,
+      });
+    }
+    records.push({ ...record, id: resolved.id });
+  }
+
+  const byYear = {};
+  const byChannel = {};
+  const bySource = {};
+  for (const item of records) {
+    const yearKey = item.year === null ? 'unknown' : String(item.year);
+    byYear[yearKey] = (byYear[yearKey] ?? 0) + 1;
+    byChannel[item.channel] = (byChannel[item.channel] ?? 0) + 1;
+    bySource[item.source] = (bySource[item.source] ?? 0) + 1;
+  }
+
+  const diagnostics = [...parsed.diagnostics].sort(
+    (a, b) => compareNames(a.path, b.path) || compareNames(a.reason, b.reason),
+  );
+
+  return {
+    version: INDEX_VERSION,
+    schemaVersion: SCHEMA_VERSION,
+    generatedAt: undefined,
+    encoding: ENCODING,
+    sourceManifest: SOURCE_DOCUMENT,
+    schema: SCHEMA_REFERENCE,
+    count: records.length,
+    skipped: diagnostics.length,
+    facets: {
+      years: sortCounts(byYear),
+      channels: sortCounts(byChannel),
+      sources: sortCounts(bySource),
+    },
+    items: sortItems(records, output.itemOrder),
+    diagnostics,
+  };
+}
