@@ -80,3 +80,9 @@ export function buildIndexPayload(parsed, config) {
     diagnostics,
   };
 }
+
+/**
+ * Compare two index payloads ignoring their `generatedAt` timestamps.
+ * @param {object} expected
+ * @param {object} actual
+ */
