@@ -33,3 +33,53 @@ export function resolveDependencies(options = {}) {
     generatedAt: options.generatedAt ?? new Date().toISOString(),
   };
 }
+
+/**
+ * Execute the full pipeline and return the generated index plus diagnostics.
+ * @param {object} [options]
+ */
+export async function runPipeline(options = {}) {
+  const deps = resolveDependencies(options);
+  const config = deps.config
+    ? validatePipelineConfig(deps.config)
+    : await loadPipelineConfig(options.configPath);
+  deps.logger.level = config.logging.level;
+
+  const manifest = validateManifest(
+    await loadManifest(deps.fs, config.paths.manifest),
+    config,
+  );
+  deps.logger.info(`Loaded manifest with ${manifest.files.length} file(s)`);
+
+  const records = [];
+  const diagnostics = [];
+  for (const entry of manifest.files) {
+    let loaded;
+    try {
+      loaded = await loadDocument(deps.fs, entry);
+      validateDocumentBytes(entry, loaded.buffer, config);
+    } catch (error) {
+      diagnostics.push({
+        path: entry.path,
+        fileName: entry.originalName,
+        reason: error instanceof Error ? error.message : String(error),
+      });
+      deps.logger.warn(`Skipped ${entry.path}: ${diagnostics.at(-1).reason}`);
+      continue;
+    }
+    const result = parseDocument(entry, loaded);
+    if (result.ok) {
+      records.push(result.record);
+    } else {
+      diagnostics.push(result.diagnostic);
+      deps.logger.warn(`Skipped ${entry.path}: ${result.diagnostic.reason}`);
+    }
+  }
+
+  const index = {
+    ...buildIndexPayload({ records, diagnostics }, config),
+    generatedAt: deps.generatedAt,
+  };
+  deps.logger.info(`Assembled index: ${index.count} item(s), ${index.skipped} diagnostic(s)`);
+  return { index, config, deps };
+}
