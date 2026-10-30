@@ -30,3 +30,9 @@ export async function loadManifest(fs, manifestPath) {
   }
   return parsed;
 }
+
+/**
+ * Read a document body strictly as UTF-8, preserving raw bytes for validation.
+ * @param {FileSystemAdapter} fs
+ * @param {{ path: string }} entry
+ */
