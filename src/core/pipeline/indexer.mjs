@@ -86,3 +86,9 @@ export function buildIndexPayload(parsed, config) {
  * @param {object} expected
  * @param {object} actual
  */
+export function indexesEqual(expected, actual) {
+  if (!expected || !actual) return false;
+  const { generatedAt: _a, ...lhs } = expected;
+  const { generatedAt: _b, ...rhs } = actual;
+  return JSON.stringify(lhs) === JSON.stringify(rhs);
+}
