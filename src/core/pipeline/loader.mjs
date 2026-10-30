@@ -36,3 +36,11 @@ export async function loadManifest(fs, manifestPath) {
  * @param {FileSystemAdapter} fs
  * @param {{ path: string }} entry
  */
+export async function loadDocument(fs, entry) {
+  const data = await fs.readFile(entry.path);
+  if (!Buffer.isBuffer(data)) {
+    throw new TypeError(`Filesystem adapter must return a Buffer for ${entry.path}`);
+  }
+  const text = assertUtf8(data, entry.path);
+  return { buffer: data, text };
+}
