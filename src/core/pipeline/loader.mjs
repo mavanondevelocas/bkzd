@@ -12,3 +12,21 @@ import { assertUtf8 } from '../hash.mjs';
  * @param {FileSystemAdapter} fs
  * @param {string} manifestPath
  */
+export async function loadManifest(fs, manifestPath) {
+  if (!fs || typeof fs.readFile !== 'function') {
+    throw new TypeError('Loader requires a filesystem adapter');
+  }
+  if (!fs.exists(manifestPath)) {
+    throw new Error(`Missing manifest: ${manifestPath}`);
+  }
+  let parsed;
+  try {
+    parsed = JSON.parse((await fs.readFile(manifestPath)).toString('utf8'));
+  } catch (error) {
+    throw new Error(`Invalid JSON in manifest ${manifestPath}: ${error.message}`);
+  }
+  if (!parsed || !Array.isArray(parsed.files)) {
+    throw new Error(`Invalid manifest: files array is required in ${manifestPath}`);
+  }
+  return parsed;
+}
