@@ -12,3 +12,26 @@ import { resolveTitle } from '../parser/title.mjs';
  * @param {object} entry manifest entry
  * @param {{ buffer: Buffer, text: string }} loaded
  */
+export function parseDocument(entry, loaded) {
+  const check = tryParseFileName(entry.originalName);
+  if (!check.ok) {
+    return {
+      ok: false,
+      diagnostic: { path: entry.path, fileName: entry.originalName, reason: check.error },
+    };
+  }
+  try {
+    const record = buildMetadata(entry, loaded.text);
+    assertMetadataShape(record);
+    return { ok: true, record };
+  } catch (error) {
+    return {
+      ok: false,
+      diagnostic: {
+        path: entry.path,
+        fileName: entry.originalName,
+        reason: error instanceof Error ? error.message : String(error),
+      },
+    };
+  }
+}
