@@ -35,3 +35,9 @@ export function parseDocument(entry, loaded) {
     };
   }
 }
+
+/**
+ * Compose the canonical display title used as the filename fallback.
+ * @param {object} parsed
+ */
+export { composeTitle, resolveTitle };
