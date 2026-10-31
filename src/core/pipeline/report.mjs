@@ -47,3 +47,21 @@ export function formatList(index, options = {}) {
   ].join('  '));
   return [header, ...lines].join('\n');
 }
+
+/** Build a concise, deterministic summary for `build` and `check`. */
+export function formatSummary(index, command) {
+  const label = command === 'check' ? 'Checked' : 'Indexed';
+  const lines = [
+    `${label} ${index.count} document(s), skipped ${index.skipped} diagnostic(s).`,
+    `Facets: ${Object.keys(index.facets.years).length} year(s), ` +
+      `${Object.keys(index.facets.channels).length} channel(s), ` +
+      `${Object.keys(index.facets.sources).length} source(s).`,
+  ];
+  for (const diagnostic of index.diagnostics.slice(0, 5)) {
+    lines.push(`  - ${diagnostic.path}: ${diagnostic.reason}`);
+  }
+  if (index.diagnostics.length > 5) {
+    lines.push(`  ... and ${index.diagnostics.length - 5} more diagnostic(s)`);
+  }
+  return lines.join('\n');
+}
