@@ -83,3 +83,25 @@ export async function runPipeline(options = {}) {
   deps.logger.info(`Assembled index: ${index.count} item(s), ${index.skipped} diagnostic(s)`);
   return { index, config, deps };
 }
+
+/**
+ * `build` command: regenerate `content/index.json` from the archive.
+ * @param {object} [options]
+ */
+export async function buildCommand(options = {}) {
+  const { index, config, deps } = await runPipeline(options);
+  const output = serializeJson(index, config);
+  if (options.dryRun !== true) {
+    await deps.fs.writeFile(config.paths.index, output);
+    deps.logger.info(`Wrote ${config.paths.index}`);
+  }
+  return {
+    ok: true,
+    command: 'build',
+    index,
+    output,
+    text: formatSummary(index, 'build'),
+    path: config.paths.index,
+    written: options.dryRun !== true,
+  };
+}
