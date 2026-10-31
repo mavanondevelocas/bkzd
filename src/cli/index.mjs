@@ -39,3 +39,21 @@ export function parseArgs(argv = []) {
   }
   return options;
 }
+
+/** Format CLI usage text. */
+export function usage() {
+  return [
+    'Usage: node src/cli/index.mjs <build|check|list> [options]',
+    '',
+    'Commands:',
+    '  build   Regenerate content/index.json from content/manifest.json and raw files',
+    '  check   Verify content/index.json is up to date (read-only)',
+    '  list    Print deterministically ordered document records',
+    '',
+    'Options:',
+    '  --dry-run                 Do not write index.json (build only)',
+    '  --format=table|paths|json Output format for list (default: table)',
+    '  --generated-at=<ISO>      Pin the generatedAt timestamp',
+    '  --config=<path>           Path to config/pipeline.json',
+  ].join('\n');
+}
