@@ -105,3 +105,41 @@ export async function buildCommand(options = {}) {
     written: options.dryRun !== true,
   };
 }
+
+/**
+ * `check` command: verify `content/index.json` matches a fresh build.
+ * @param {object} [options]
+ */
+export async function checkCommand(options = {}) {
+  const { index, config, deps } = await runPipeline(options);
+  let current = null;
+  try {
+    current = JSON.parse((await deps.fs.readFile(config.paths.index)).toString('utf8'));
+  } catch (error) {
+    if (error.code !== 'ENOENT') {
+      return {
+        ok: false,
+        command: 'check',
+        index,
+        differences: [`unreadable index: ${error.message}`],
+        text: formatCheckReport(index, [`unreadable index: ${error.message}`]),
+      };
+    }
+  }
+  const differences = current
+    ? describeIndexDifferences(index, current)
+    : ['index file is missing'];
+  if (differences.length) {
+    deps.logger.error(`Check failed with ${differences.length} difference(s)`);
+  } else {
+    deps.logger.info('Index is up to date');
+  }
+  return {
+    ok: differences.length === 0,
+    command: 'check',
+    index,
+    differences,
+    text: formatCheckReport(index, differences),
+    path: config.paths.index,
+  };
+}
