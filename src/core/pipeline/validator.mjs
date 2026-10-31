@@ -64,3 +64,10 @@ export function validateDocumentBytes(entry, buffer, config) {
   }
   return buffer;
 }
+
+/**
+ * Resolve duplicate metadata identifiers deterministically based on the
+ * already-seen order of documents.
+ * @param {string} id
+ * @param {Map<string, string>} seenIds maps assigned id -> original base id
+ */
