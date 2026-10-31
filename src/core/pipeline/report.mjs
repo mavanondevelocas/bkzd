@@ -65,3 +65,12 @@ export function formatSummary(index, command) {
   }
   return lines.join('\n');
 }
+
+/** Build a deterministic human-readable report for a failed check. */
+export function formatCheckFailure(differences) {
+  return [
+    `content/index.json is out of date (${differences.length} difference(s)):`,
+    ...differences.map((diff) => `  - ${diff}`),
+    'Run "node src/cli/index.mjs build" to regenerate it.',
+  ].join('\n');
+}
