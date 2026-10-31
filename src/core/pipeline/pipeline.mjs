@@ -143,3 +143,38 @@ export async function checkCommand(options = {}) {
     path: config.paths.index,
   };
 }
+
+/**
+ * `list` command: render the deterministic document listing.
+ * @param {object} [options]
+ */
+export async function listCommand(options = {}) {
+  const { index, config } = await runPipeline(options);
+  const text = formatList(index, {
+    format: options.format ?? 'table',
+    config,
+  });
+  return {
+    ok: true,
+    command: 'list',
+    index,
+    text,
+    format: options.format ?? 'table',
+  };
+}
+
+/**
+ * Dispatch a CLI command with argument validation.
+ * @param {string} command
+ * @param {object} [options]
+ */
+export async function executeCommand(command, options = {}) {
+  if (!COMMAND_NAMES.includes(command)) {
+    throw new Error(`Unknown command "${command}"; expected ${COMMAND_NAMES.join(', ')}`);
+  }
+  if (command === 'build') return buildCommand(options);
+  if (command === 'check') return checkCommand(options);
+  return listCommand(options);
+}
+
+export { indexesEqual };
