@@ -50,3 +50,17 @@ export function validateManifest(manifest, config) {
   }
   return manifest;
 }
+
+/** Verify raw bytes match the manifest digest, byte length and strict UTF-8. */
+export function validateDocumentBytes(entry, buffer, config) {
+  const limits = config?.validation ?? {};
+  if (limits.strictUtf8 !== false) {
+    assertUtf8(buffer, entry.path);
+  }
+  if (limits.verifyHash !== false) {
+    if (buffer.length !== entry.bytes || sha256(buffer) !== entry.sha256) {
+      throw new Error(`Manifest hash/size mismatch for ${entry.path}`);
+    }
+  }
+  return buffer;
+}
