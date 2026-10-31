@@ -71,3 +71,14 @@ export function validateDocumentBytes(entry, buffer, config) {
  * @param {string} id
  * @param {Map<string, string>} seenIds maps assigned id -> original base id
  */
+export function assignUniqueId(id, seenIds) {
+  const isDuplicate = seenIds.has(id);
+  let candidate = id;
+  let suffix = 2;
+  while (seenIds.has(candidate)) {
+    candidate = `${id}-${suffix}`;
+    suffix += 1;
+  }
+  seenIds.set(candidate, id);
+  return { id: candidate, duplicateOf: isDuplicate ? id : null };
+}
