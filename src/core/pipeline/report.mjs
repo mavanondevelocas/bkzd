@@ -74,3 +74,20 @@ export function formatCheckFailure(differences) {
     'Run "node src/cli/index.mjs build" to regenerate it.',
   ].join('\n');
 }
+
+/** Compare two index objects field-by-field to produce stable diff messages. */
+export function describeIndexDifferences(expected, actual) {
+  if (!actual || typeof actual !== 'object') return ['index file is missing or not an object'];
+  const differences = [];
+  for (const key of Object.keys(expected).filter((k) => k !== 'generatedAt')) {
+    if (JSON.stringify(expected[key]) !== JSON.stringify(actual[key])) {
+      differences.push(`${key} differs`);
+    }
+  }
+  return differences.sort(compareNames);
+}
+
+/** Render `check` command output. */
+export function formatCheckReport(index, differences = []) {
+  return differences.length ? formatCheckFailure(differences) : formatSummary(index, 'check');
+}
