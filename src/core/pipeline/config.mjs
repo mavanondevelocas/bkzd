@@ -41,7 +41,10 @@ export const DEFAULT_PIPELINE_CONFIG = Object.freeze({
 /** Validate a pipeline config object and return a normalized copy. */
 export function validatePipelineConfig(config) {
   if (!config || typeof config !== 'object' || Array.isArray(config)) {
-    throw new TypeError('Pipeline config must be an object');
+    throw new PipelineError('Pipeline config must be an object', {
+      code: ERROR_CODES.INVALID_CONFIG,
+      context: { stage: 'config', field: 'config' },
+    });
   }
   if (config.version !== 1) {
     throw new Error(`Unsupported pipeline config version: ${config.version}`);
