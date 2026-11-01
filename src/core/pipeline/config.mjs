@@ -6,6 +6,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { assertLogLevel } from '../../adapters/logger.mjs';
+import { ERROR_CODES } from '../errors/codes.mjs';
+import { PipelineError } from '../errors/structured-error.mjs';
+import { validateConfigPath } from '../validation/paths.mjs';
+import { loadValidationRules, validateValidationRules } from '../validation/rules.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_CONFIG_PATH = path.resolve(__dirname, '..', '..', '..', 'config', 'pipeline.json');
