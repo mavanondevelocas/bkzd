@@ -57,3 +57,15 @@ export function usage() {
     '  --config=<path>           Path to config/pipeline.json',
   ].join('\n');
 }
+
+/** Programmatic CLI entry point. */
+export async function main(argv = process.argv.slice(2)) {
+  const [command, ...rest] = argv;
+  if (!command || command === '--help' || command === '-h') {
+    return { ok: command === 'build' || command === 'check' || command === 'list', text: usage() };
+  }
+  const options = parseArgs(rest);
+  const result = await executeCommand(command, options);
+  result.text = result.text ?? '';
+  return result;
+}
