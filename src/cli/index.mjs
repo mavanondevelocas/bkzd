@@ -69,3 +69,16 @@ export async function main(argv = process.argv.slice(2)) {
   result.text = result.text ?? '';
   return result;
 }
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main()
+    .then((result) => {
+      if (result.text) console.log(result.text);
+      if (result.ok === false) process.exitCode = 1;
+    })
+    .catch((error) => {
+      console.error(error instanceof Error ? error.message : error);
+      console.error(usage());
+      process.exitCode = 1;
+    });
+}
