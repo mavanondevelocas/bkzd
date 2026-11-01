@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "description": "Boundary validation rules for the content pipeline. Limits are enforced before any index.json write.",
+  "limits": {
+    "maxDocuments": 10000,
+    "minFileBytes": 1,
+    "maxFileBytes": 1048576,
+    "maxFileNameBytes": 240,
+    "maxPathBytes": 512,
+    "maxLineLength": 20000
+  },
+  "fields": {
+    "channel": { "minLength": 1, "maxLength": 80 },
+    "topic": { "minLength": 1, "maxLength": 300 },
+    "source": { "minLength": 1, "maxLength": 80 },
+    "title": { "minLength": 1, "maxLength": 500 },
+    "normalizedTitle": { "minLength": 1, "maxLength": 500 },
+    "id": { "minLength": 1, "maxLength": 200 }
+  },
+  "year": {
+    "min": 1900,
+    "max": 2100,
+    "requireFourDigits": true
+  },
+  "paths": {
+    "rawPrefix": "content/raw/",
+    "extension": ".md",
+    "forbidTraversal": true,
+    "requireSingleSegment": true
+  },
+  "encoding": {
+    "strictUtf8": true,
+    "allowed": ["UTF-8"],
+    "rejectBom": false
+  },
+  "uniqueness": {
+    "rejectDuplicateManifestPaths": true,
+    "rejectDuplicateNormalizedKeys": true,
+    "normalizedKeyFields": ["year", "channel", "topic", "source"]
+  },
+  "failFast": {
+    "stopOnFatalError": true,
+    "preventIndexWriteOnFailure": true
+  }
+}
