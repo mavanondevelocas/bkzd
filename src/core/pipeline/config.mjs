@@ -71,7 +71,10 @@ export function validatePipelineConfig(config) {
     validateConfigPath(merged.paths[key], `paths.${key}`);
   }
   if (!Number.isInteger(merged.output.indent) || merged.output.indent < 0 || merged.output.indent > 8) {
-    throw new Error('Invalid output.indent (expected integer 0..8)');
+    throw new PipelineError('Invalid output.indent (expected integer 0..8)', {
+      code: ERROR_CODES.INVALID_CONFIG,
+      context: { stage: 'config', field: 'output.indent' },
+    });
   }
   if (!['path', 'id', 'fileName'].includes(merged.output.itemOrder)) {
     throw new Error(`Invalid output.itemOrder: ${merged.output.itemOrder}`);
