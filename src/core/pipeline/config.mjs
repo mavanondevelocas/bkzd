@@ -47,7 +47,10 @@ export function validatePipelineConfig(config) {
     });
   }
   if (config.version !== 1) {
-    throw new Error(`Unsupported pipeline config version: ${config.version}`);
+    throw new PipelineError(`Unsupported pipeline config version: ${config.version}`, {
+      code: ERROR_CODES.INVALID_CONFIG,
+      context: { stage: 'config', field: 'version', expected: 1, actual: config.version },
+    });
   }
   const merged = {
     version: 1,
