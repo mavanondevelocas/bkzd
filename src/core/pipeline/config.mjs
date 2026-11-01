@@ -62,7 +62,10 @@ export function validatePipelineConfig(config) {
   };
 
   if (merged.encoding !== 'UTF-8') {
-    throw new Error(`Unsupported encoding in pipeline config: ${merged.encoding}`);
+    throw new PipelineError(`Unsupported encoding in pipeline config: ${merged.encoding}`, {
+      code: ERROR_CODES.ENCODING_UNSUPPORTED,
+      context: { stage: 'config', field: 'encoding', expected: 'UTF-8' },
+    });
   }
   for (const key of ['manifest', 'index', 'rawDir']) {
     if (typeof merged.paths[key] !== 'string' || !merged.paths[key].length) {
