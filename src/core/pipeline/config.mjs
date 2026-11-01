@@ -68,9 +68,7 @@ export function validatePipelineConfig(config) {
     });
   }
   for (const key of ['manifest', 'index', 'rawDir']) {
-    if (typeof merged.paths[key] !== 'string' || !merged.paths[key].length) {
-      throw new Error(`Invalid path config: paths.${key}`);
-    }
+    validateConfigPath(merged.paths[key], `paths.${key}`);
   }
   if (!Number.isInteger(merged.output.indent) || merged.output.indent < 0 || merged.output.indent > 8) {
     throw new Error('Invalid output.indent (expected integer 0..8)');
