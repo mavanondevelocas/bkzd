@@ -83,7 +83,10 @@ export function validatePipelineConfig(config) {
     });
   }
   if (merged.output.facetOrder !== 'count-desc-name-asc') {
-    throw new Error(`Invalid output.facetOrder: ${merged.output.facetOrder}`);
+    throw new PipelineError(`Invalid output.facetOrder: ${merged.output.facetOrder}`, {
+      code: ERROR_CODES.INVALID_CONFIG,
+      context: { stage: 'config', field: 'output.facetOrder' },
+    });
   }
   if (!Number.isInteger(merged.validation.maxDocuments) || merged.validation.maxDocuments < 1) {
     throw new Error('Invalid validation.maxDocuments');
