@@ -77,7 +77,10 @@ export function validatePipelineConfig(config) {
     });
   }
   if (!['path', 'id', 'fileName'].includes(merged.output.itemOrder)) {
-    throw new Error(`Invalid output.itemOrder: ${merged.output.itemOrder}`);
+    throw new PipelineError(`Invalid output.itemOrder: ${merged.output.itemOrder}`, {
+      code: ERROR_CODES.INVALID_CONFIG,
+      context: { stage: 'config', field: 'output.itemOrder' },
+    });
   }
   if (merged.output.facetOrder !== 'count-desc-name-asc') {
     throw new Error(`Invalid output.facetOrder: ${merged.output.facetOrder}`);
