@@ -89,7 +89,19 @@ export function validatePipelineConfig(config) {
     });
   }
   if (!Number.isInteger(merged.validation.maxDocuments) || merged.validation.maxDocuments < 1) {
-    throw new Error('Invalid validation.maxDocuments');
+    throw new PipelineError('Invalid validation.maxDocuments', {
+      code: ERROR_CODES.INVALID_CONFIG,
+      context: { stage: 'config', field: 'validation.maxDocuments' },
+    });
+  }
+  try {
+    assertLogLevel(merged.logging.level);
+  } catch (error) {
+    throw new PipelineError(error.message, {
+      code: ERROR_CODES.INVALID_CONFIG,
+      context: { stage: 'config', field: 'logging.level' },
+      cause: error,
+    });
   }
   assertLogLevel(merged.logging.level);
   return merged;
