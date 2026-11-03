@@ -103,7 +103,6 @@ export function validatePipelineConfig(config) {
       cause: error,
     });
   }
-  assertLogLevel(merged.logging.level);
   return merged;
 }
 
