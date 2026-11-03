@@ -113,7 +113,21 @@ export async function loadPipelineConfig(configPath = DEFAULT_CONFIG_PATH) {
     raw = await readFile(configPath, 'utf8');
   } catch (error) {
     if (error.code === 'ENOENT') return structuredClone(DEFAULT_PIPELINE_CONFIG);
-    throw error;
+    throw new PipelineError(`Cannot read pipeline config: ${error.message}`, {
+      code: ERROR_CODES.CONFIG_UNREADABLE,
+      context: { stage: 'config', field: 'config' },
+      cause: error,
+    });
+  }
+  let parsed;
+  try {
+    parsed = JSON.parse(raw);
+  } catch (error) {
+    throw new PipelineError(`Invalid JSON in pipeline config: ${error.message}`, {
+      code: ERROR_CODES.CONFIG_JSON,
+      context: { stage: 'config', field: 'config' },
+      cause: error,
+    });
   }
   return validatePipelineConfig(JSON.parse(raw));
 }
