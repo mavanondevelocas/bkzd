@@ -51,3 +51,10 @@ export const ERROR_SEVERITY = Object.freeze({
 });
 
 /** Exit codes returned by CLI entry points. */
+export const EXIT_CODES = Object.freeze({
+  OK: 0,
+  VALIDATION: 1,
+  CONFIG: 2,
+  IO: 3,
+  INTERNAL: 4,
+});
