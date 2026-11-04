@@ -67,3 +67,10 @@ export class PipelineError extends Error {
     return new PipelineError(message, { code: fallbackCode, context, cause: error });
   }
 }
+
+/**
+ * Convert an arbitrary error into a diagnostic record with a code and context.
+ * @param {unknown} error
+ * @param {object} entry
+ * @param {string} stage
+ */
