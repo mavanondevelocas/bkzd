@@ -129,5 +129,21 @@ export async function loadPipelineConfig(configPath = DEFAULT_CONFIG_PATH) {
       cause: error,
     });
   }
-  return validatePipelineConfig(JSON.parse(raw));
+  return validatePipelineConfig(parsed);
+}
+
+/** Load pipeline config together with boundary validation rules. */
+export async function loadPipelineSettings(configPath = DEFAULT_CONFIG_PATH, rulesPath) {
+  const config = await loadPipelineConfig(configPath);
+  const rules = await loadValidationRules(rulesPath);
+  const effectiveRules = validateValidationRules({
+    ...rules,
+    limits: { ...rules.limits, maxDocuments: config.validation.maxDocuments },
+    encoding: { ...rules.encoding, strictUtf8: config.validation.strictUtf8 },
+    uniqueness: {
+      ...rules.uniqueness,
+      rejectDuplicateManifestPaths: config.validation.rejectDuplicateManifestPaths,
+    },
+  });
+  return { config, rules: effectiveRules };
 }
