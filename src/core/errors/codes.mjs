@@ -44,3 +44,10 @@ export const ERROR_CODES = Object.freeze({
   OUTPUT_INVALID: 'E_OUTPUT_INVALID',
   INTERNAL_ERROR: 'E_INTERNAL_ERROR',
 });
+
+export const ERROR_SEVERITY = Object.freeze({
+  ERROR: 'error',
+  WARNING: 'warning',
+});
+
+/** Exit codes returned by CLI entry points. */
