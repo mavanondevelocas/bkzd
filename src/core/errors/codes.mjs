@@ -58,3 +58,19 @@ export const EXIT_CODES = Object.freeze({
   IO: 3,
   INTERNAL: 4,
 });
+
+/** Map an error code to its process exit code. */
+export function exitCodeFor(code) {
+  if (code === ERROR_CODES.INVALID_CONFIG || code === ERROR_CODES.CONFIG_UNREADABLE
+    || code === ERROR_CODES.CONFIG_JSON) {
+    return EXIT_CODES.CONFIG;
+  }
+  if (code === ERROR_CODES.MANIFEST_MISSING || code === ERROR_CODES.FILE_MISSING
+    || code === ERROR_CODES.INDEX_UNREADABLE || code === ERROR_CODES.INDEX_WRITE_FAILED) {
+    return EXIT_CODES.IO;
+  }
+  if (code === ERROR_CODES.INTERNAL_ERROR) return EXIT_CODES.INTERNAL;
+  return EXIT_CODES.VALIDATION;
+}
+
+/** Codes that abort the entire build rather than skipping a single document. */
