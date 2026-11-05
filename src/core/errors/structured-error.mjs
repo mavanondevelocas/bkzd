@@ -74,3 +74,19 @@ export class PipelineError extends Error {
  * @param {object} entry
  * @param {string} stage
  */
+export function toDiagnostic(error, entry, stage = 'validate') {
+  const normalized = PipelineError.from(error, ERROR_CODES.FIELD_INVALID, {
+    stage,
+    path: entry?.path,
+    fileName: entry?.originalName,
+  });
+  return {
+    code: normalized.code,
+    stage: normalized.context.stage ?? stage,
+    path: entry?.path ?? null,
+    fileName: entry?.originalName ?? null,
+    field: normalized.context.field ?? null,
+    reason: normalized.message,
+    hint: normalized.context.hint ?? null,
+  };
+}
