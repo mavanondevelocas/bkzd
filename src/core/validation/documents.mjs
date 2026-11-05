@@ -15,3 +15,59 @@ const VALID_UTF8 = new TextDecoder('utf-8', { fatal: true });
  * @param {object} rules validation rules
  * @param {object} config pipeline config
  */
+export function validateDocumentBuffer(entry, buffer, rules, config = {}) {
+  const limits = rules?.limits ?? {};
+  const encodingRules = rules?.encoding ?? {};
+  const validation = config?.validation ?? {};
+  const context = { stage: 'validate', path: entry?.path, fileName: entry?.originalName };
+
+  if (!Buffer.isBuffer(buffer)) {
+    throw new PipelineError('Filesystem adapter must return a Buffer', {
+      code: ERROR_CODES.FIELD_INVALID,
+      context,
+    });
+  }
+  if (buffer.length === 0 || (limits.minFileBytes ?? 1) > 0 && buffer.length < limits.minFileBytes) {
+    throw new PipelineError(`Empty document (${buffer.length} bytes): ${entry.path}`, {
+      code: ERROR_CODES.FILE_EMPTY,
+      context: { ...context, expected: `>= ${limits.minFileBytes ?? 1} byte(s)`, actual: buffer.length },
+    });
+  }
+  if (limits.maxFileBytes && buffer.length > limits.maxFileBytes) {
+    throw new PipelineError(`Document exceeds ${limits.maxFileBytes} bytes (${buffer.length}): ${entry.path}`, {
+      code: ERROR_CODES.FILE_TOO_LARGE,
+      context: { ...context, expected: `<= ${limits.maxFileBytes} bytes`, actual: buffer.length },
+    });
+  }
+  if (encodingRules.strictUtf8 !== false && validation.strictUtf8 !== false) {
+    try {
+      VALID_UTF8.decode(buffer);
+    } catch (error) {
+      throw new PipelineError(`Invalid UTF-8 content in ${entry.path}`, {
+        code: ERROR_CODES.ENCODING_INVALID,
+        context: { ...context, hint: 'Re-encode the raw document as valid UTF-8' },
+        cause: error,
+      });
+    }
+  }
+  if (entry.encoding && encodingRules.allowed && !encodingRules.allowed.includes(entry.encoding)) {
+    throw new PipelineError(`Unsupported encoding ${entry.encoding} in ${entry.path}`, {
+      code: ERROR_CODES.ENCODING_UNSUPPORTED,
+      context: { ...context, field: 'encoding', expected: encodingRules.allowed.join(', ') },
+    });
+  }
+  if (validation.verifyHash !== false) {
+    if (buffer.length !== entry.bytes || sha256(buffer) !== entry.sha256) {
+      throw new PipelineError(`Manifest hash/size mismatch for ${entry.path}`, {
+        code: ERROR_CODES.HASH_MISMATCH,
+        context: {
+          ...context,
+          field: 'sha256',
+          expected: `${entry.bytes} bytes / ${entry.sha256}`,
+          actual: `${buffer.length} bytes / ${sha256(buffer)}`,
+        },
+      });
+    }
+  }
+  return assertUtf8(buffer, entry.path);
+}
