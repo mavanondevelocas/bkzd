@@ -142,3 +142,44 @@ export function validateTitle(title, rules, loc = {}) {
  * @param {object} entry
  * @param {object} [loc]
  */
+export function assertUniqueNormalizedKey(key, seen, entry, loc = {}) {
+  const prior = seen.get(key);
+  if (prior) {
+    throw new PipelineError(`Duplicate normalized key for "${entry.path}" (first seen at "${prior.path}")`, {
+      code: ERROR_CODES.DUPLICATE_NORMALIZED_KEY,
+      context: {
+        stage: 'validate',
+        path: entry.path,
+        fileName: entry.originalName,
+        field: 'normalizedKey',
+        expected: 'unique (year, channel, topic, source)',
+        actual: prior.path,
+        ...loc,
+      },
+    });
+  }
+  seen.set(key, entry);
+  return key;
+}
+
+/**
+ * Validate a single line length in a document body to reject pathological input.
+ * @param {string} text
+ * @param {object} rules
+ * @param {object} [loc]
+ */
+export function validateLineLengths(text, rules, loc = {}) {
+  const max = rules?.limits?.maxLineLength;
+  if (!max) return text;
+  const lines = text.split(/\r\n|\r|\n/u);
+  for (const [index, line] of lines.entries()) {
+    const length = [...line].length;
+    if (length > max) {
+      throw new PipelineError(`Line ${index + 1} exceeds ${max} characters (${length})`, {
+        code: ERROR_CODES.FIELD_TOO_LONG,
+        context: { stage: 'validate', field: 'line', ...loc, expected: `<= ${max} characters`, actual: length },
+      });
+    }
+  }
+  return text;
+}
