@@ -74,3 +74,9 @@ export function validateRawPath(value, rules, loc = {}) {
   }
   return value;
 }
+
+/**
+ * Validate a configured relative path (manifest, index, rawDir) for traversal.
+ * @param {unknown} value
+ * @param {string} field
+ */
