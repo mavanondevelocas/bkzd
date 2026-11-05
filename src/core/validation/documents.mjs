@@ -98,3 +98,47 @@ export function validateYear(year, rules, loc = {}) {
  * @param {object} rules
  * @param {object} [loc]
  */
+export function validateFieldLength(value, field, rules, loc = {}) {
+  const bound = rules?.fields?.[field] ?? { minLength: 1, maxLength: 500 };
+  const context = { stage: 'parse', field, ...loc };
+  if (typeof value !== 'string') {
+    throw new PipelineError(`Invalid metadata ${field}: expected string`, {
+      code: ERROR_CODES.FIELD_INVALID,
+      context,
+    });
+  }
+  const length = [...value].length;
+  if (length < (bound.minLength ?? 1)) {
+    throw new PipelineError(`Missing or empty ${field}`, {
+      code: field === 'title' || field === 'normalizedTitle'
+        ? ERROR_CODES.TITLE_MISSING
+        : ERROR_CODES.FIELD_EMPTY,
+      context: { ...context, expected: `>= ${bound.minLength ?? 1} character(s)`, actual: length },
+    });
+  }
+  if (bound.maxLength && length > bound.maxLength) {
+    throw new PipelineError(`Field ${field} exceeds ${bound.maxLength} characters (${length})`, {
+      code: ERROR_CODES.FIELD_TOO_LONG,
+      context: { ...context, expected: `<= ${bound.maxLength} characters`, actual: length },
+    });
+  }
+  return value;
+}
+
+/**
+ * Ensure a resolved title is present and within configured bounds.
+ * @param {string} title
+ * @param {object} rules
+ * @param {object} [loc]
+ */
+export function validateTitle(title, rules, loc = {}) {
+  return validateFieldLength(title, 'title', rules, loc);
+}
+
+/**
+ * Assert that a normalized key has not been seen before.
+ * @param {string} key
+ * @param {Map<string, object>} seen maps key -> first entry
+ * @param {object} entry
+ * @param {object} [loc]
+ */
