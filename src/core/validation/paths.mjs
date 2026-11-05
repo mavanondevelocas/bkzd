@@ -15,3 +15,62 @@ const CONTROL_CHAR_PATTERN = /[\u0000-\u001f\u007f]/u;
  * @param {object} rules validation rules
  * @param {object} [loc] extra context (index, field, stage)
  */
+export function validateRawPath(value, rules, loc = {}) {
+  const paths = rules?.paths ?? { rawPrefix: 'content/raw/', extension: '.md' };
+  const limits = rules?.limits ?? {};
+  const context = { stage: 'validate', field: 'path', ...loc };
+
+  if (typeof value !== 'string' || !value.length) {
+    throw new PipelineError('Invalid document path: expected a non-empty string', {
+      code: ERROR_CODES.PATH_INVALID,
+      context: { ...context, actual: value },
+    });
+  }
+  if (CONTROL_CHAR_PATTERN.test(value) || value.includes('\0')) {
+    throw new PipelineError(`Unsafe filesystem path: ${value}`, {
+      code: ERROR_CODES.PATH_TRAVERSAL,
+      context,
+    });
+  }
+  if (value.includes('\\') || value.startsWith('/') || /^[A-Za-z]:/u.test(value)
+    || TRAVERSAL_PATTERN.test(value) || ENCODED_TRAVERSAL_PATTERN.test(value)
+    || value.includes('//')) {
+    throw new PipelineError(`Unsafe filesystem path: ${value}`, {
+      code: ERROR_CODES.PATH_TRAVERSAL,
+      context: { ...context, hint: 'Use a repository-relative POSIX path without ".." or absolute prefixes' },
+    });
+  }
+  if (limits.maxPathBytes && Buffer.byteLength(value, 'utf8') > limits.maxPathBytes) {
+    throw new PipelineError(`Path exceeds ${limits.maxPathBytes} bytes: ${value}`, {
+      code: ERROR_CODES.FIELD_TOO_LONG,
+      context: { ...context, field: 'path', expected: `<= ${limits.maxPathBytes} bytes` },
+    });
+  }
+  if (paths.rawPrefix && !value.startsWith(paths.rawPrefix)) {
+    throw new PipelineError(`Document path must start with "${paths.rawPrefix}": ${value}`, {
+      code: ERROR_CODES.PATH_INVALID,
+      context,
+    });
+  }
+  const rel = value.slice(paths.rawPrefix.length);
+  if (!rel || (paths.requireSingleSegment !== false && rel.includes('/'))) {
+    throw new PipelineError(`Document path must be a single file under ${paths.rawPrefix}: ${value}`, {
+      code: ERROR_CODES.PATH_INVALID,
+      context,
+    });
+  }
+  if (paths.extension && !rel.toLowerCase().endsWith(paths.extension.toLowerCase())) {
+    throw new PipelineError(`Document path must end with "${paths.extension}": ${value}`, {
+      code: ERROR_CODES.PATH_INVALID,
+      context,
+    });
+  }
+  const fileName = rel.slice(0, rel.length - (paths.extension?.length ?? 0));
+  if (!fileName || fileName === '.' || fileName === '..') {
+    throw new PipelineError(`Invalid document filename in path: ${value}`, {
+      code: ERROR_CODES.PATH_INVALID,
+      context,
+    });
+  }
+  return value;
+}
