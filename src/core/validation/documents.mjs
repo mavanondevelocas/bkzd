@@ -71,3 +71,30 @@ export function validateDocumentBuffer(entry, buffer, rules, config = {}) {
   }
   return assertUtf8(buffer, entry.path);
 }
+
+/**
+ * Validate a numeric year against the configured range.
+ * @param {unknown} year
+ * @param {object} rules
+ * @param {object} [loc]
+ */
+export function validateYear(year, rules, loc = {}) {
+  const yearRules = rules?.year ?? { min: 1900, max: 2100 };
+  const context = { stage: 'parse', field: 'year', ...loc };
+  if (year === null) return null;
+  if (!Number.isInteger(year) || year < yearRules.min || year > yearRules.max) {
+    throw new PipelineError(`Filename year ${year} is outside ${yearRules.min}-${yearRules.max}`, {
+      code: ERROR_CODES.FILENAME_DATE_INVALID,
+      context: { ...context, expected: `${yearRules.min}-${yearRules.max}`, actual: year },
+    });
+  }
+  return year;
+}
+
+/**
+ * Validate a metadata field's length against configured bounds.
+ * @param {string} value
+ * @param {string} field
+ * @param {object} rules
+ * @param {object} [loc]
+ */
