@@ -105,3 +105,32 @@ export function validateConfigPath(value, field) {
  * @param {object} rules
  * @param {object} [loc]
  */
+export function validateFileName(value, rules, loc = {}) {
+  const context = { stage: 'validate', field: 'originalName', ...loc };
+  if (typeof value !== 'string' || !value.trim()) {
+    throw new PipelineError('Invalid originalName: expected a non-empty string', {
+      code: ERROR_CODES.FIELD_EMPTY,
+      context,
+    });
+  }
+  if (CONTROL_CHAR_PATTERN.test(value) || value.includes('/') || value.includes('\\')) {
+    throw new PipelineError(`Unsafe originalName: ${value}`, {
+      code: ERROR_CODES.PATH_TRAVERSAL,
+      context,
+    });
+  }
+  const max = rules?.limits?.maxFileNameBytes;
+  if (max && Buffer.byteLength(value, 'utf8') > max) {
+    throw new PipelineError(`originalName exceeds ${max} bytes: ${value}`, {
+      code: ERROR_CODES.FIELD_TOO_LONG,
+      context: { ...context, expected: `<= ${max} bytes` },
+    });
+  }
+  return value;
+}
+
+/** Build the canonical normalized key used to detect duplicate documents. */
+export function normalizedKey(parts) {
+  const year = parts.year === null || parts.year === undefined ? 'nd' : String(parts.year);
+  return [year, parts.channel, parts.topic, parts.source].join('\u001f');
+}
