@@ -56,3 +56,60 @@ function positiveInt(value, field, fallback) {
   }
   return value;
 }
+
+/** Validate and merge a rules object with defaults. */
+export function validateValidationRules(rules) {
+  if (!rules || typeof rules !== 'object' || Array.isArray(rules)) {
+    throw new PipelineError('Validation rules must be an object', {
+      code: ERROR_CODES.INVALID_CONFIG,
+      context: { stage: 'config', field: 'validationRules' },
+    });
+  }
+  if (rules.version !== 1) {
+    throw new PipelineError(`Unsupported validation rules version: ${rules.version}`, {
+      code: ERROR_CODES.INVALID_CONFIG,
+      context: { stage: 'config', field: 'validationRules.version' },
+    });
+  }
+  const d = DEFAULT_VALIDATION_RULES;
+  const limits = { ...d.limits, ...(rules.limits ?? {}) };
+  for (const key of Object.keys(d.limits)) {
+    limits[key] = positiveInt(limits[key], `limits.${key}`, d.limits[key]);
+  }
+  if (limits.maxFileBytes < limits.minFileBytes) {
+    throw new PipelineError('limits.maxFileBytes must be >= limits.minFileBytes', {
+      code: ERROR_CODES.INVALID_CONFIG,
+      context: { stage: 'config', field: 'limits.maxFileBytes' },
+    });
+  }
+  const fields = {};
+  for (const [key, def] of Object.entries(d.fields)) {
+    const custom = rules.fields?.[key] ?? {};
+    const minLength = positiveInt(custom.minLength ?? def.minLength, `fields.${key}.minLength`, def.minLength);
+    const maxLength = positiveInt(custom.maxLength ?? def.maxLength, `fields.${key}.maxLength`, def.maxLength);
+    if (maxLength < minLength) {
+      throw new PipelineError(`fields.${key}.maxLength must be >= minLength`, {
+        code: ERROR_CODES.INVALID_CONFIG,
+        context: { stage: 'config', field: `fields.${key}.maxLength` },
+      });
+    }
+    fields[key] = { minLength, maxLength };
+  }
+  const year = { ...d.year, ...(rules.year ?? {}) };
+  if (!Number.isInteger(year.min) || !Number.isInteger(year.max) || year.min > year.max) {
+    throw new PipelineError('Invalid year bounds in validation rules', {
+      code: ERROR_CODES.INVALID_CONFIG,
+      context: { stage: 'config', field: 'year' },
+    });
+  }
+  return {
+    version: 1,
+    limits,
+    fields,
+    year,
+    paths: { ...d.paths, ...(rules.paths ?? {}) },
+    encoding: { ...d.encoding, ...(rules.encoding ?? {}) },
+    uniqueness: { ...d.uniqueness, ...(rules.uniqueness ?? {}) },
+    failFast: { ...d.failFast, ...(rules.failFast ?? {}) },
+  };
+}
