@@ -113,3 +113,29 @@ export function validateValidationRules(rules) {
     failFast: { ...d.failFast, ...(rules.failFast ?? {}) },
   };
 }
+
+/** Load validation rules from disk, falling back to defaults when absent. */
+export async function loadValidationRules(rulesPath = DEFAULT_RULES_PATH) {
+  let raw;
+  try {
+    raw = await readFile(rulesPath, 'utf8');
+  } catch (error) {
+    if (error.code === 'ENOENT') return structuredClone(DEFAULT_VALIDATION_RULES);
+    throw new PipelineError(`Cannot read validation rules: ${error.message}`, {
+      code: ERROR_CODES.CONFIG_UNREADABLE,
+      context: { stage: 'config', field: 'validationRules' },
+      cause: error,
+    });
+  }
+  let parsed;
+  try {
+    parsed = JSON.parse(raw);
+  } catch (error) {
+    throw new PipelineError(`Invalid JSON in validation rules: ${error.message}`, {
+      code: ERROR_CODES.CONFIG_JSON,
+      context: { stage: 'config', field: 'validationRules' },
+      cause: error,
+    });
+  }
+  return validateValidationRules(parsed);
+}
