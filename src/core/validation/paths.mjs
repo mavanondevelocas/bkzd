@@ -80,3 +80,28 @@ export function validateRawPath(value, rules, loc = {}) {
  * @param {unknown} value
  * @param {string} field
  */
+export function validateConfigPath(value, field) {
+  const context = { stage: 'config', field };
+  if (typeof value !== 'string' || !value.trim()) {
+    throw new PipelineError(`Invalid path config: ${field}`, {
+      code: ERROR_CODES.PATH_INVALID,
+      context,
+    });
+  }
+  if (value.includes('\\') || value.startsWith('/') || /^[A-Za-z]:/u.test(value)
+    || TRAVERSAL_PATTERN.test(value) || value.includes('//') || CONTROL_CHAR_PATTERN.test(value)
+    || ENCODED_TRAVERSAL_PATTERN.test(value)) {
+    throw new PipelineError(`Unsafe filesystem path in config ${field}: ${value}`, {
+      code: ERROR_CODES.PATH_TRAVERSAL,
+      context: { ...context, hint: 'Use a repository-relative POSIX path without ".."' },
+    });
+  }
+  return value;
+}
+
+/**
+ * Validate a raw filename for length and safe characters.
+ * @param {unknown} value
+ * @param {object} rules
+ * @param {object} [loc]
+ */
