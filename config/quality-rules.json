@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "description": "Configurable quality and risk rules for the archived content collection. Rules only annotate and quarantine copies; originals in content/raw/ are never modified or deleted.",
+  "paths": {
+    "index": "content/index.json",
+    "report": "content/quality-report.json",
+    "quarantineDir": "content/quarantine",
+    "reviewQueue": "content/quarantine/review-queue.json"
+  },
+  "output": {
+    "indent": 2,
+    "trailingNewline": true
+  },
+  "normalization": {
+    "caseFold": true,
+    "stripWhitespace": true,
+    "stripPunctuation": true,
+    "stripSymbols": true,
+    "stripMarkdown": true
+  },
+  "scoring": {
+    "severityWeights": {
+      "info": 1,
+      "warning": 3,
+      "critical": 5
+    },
+    "quarantineMinScore": 8,
+    "reviewMinScore": 3
+  },
+  "duplicateTitles": {
+    "enabled": true,
+    "severity": "warning",
+    "weight": 3,
+    "minGroupSize": 2,
+    "requireSameYear": false,
+    "compareFields": ["normalizedTitle"],
+    "titleKeys": ["normalizedTitle", "topic"],
+    "intraGroupSourcePairing": {
+      "enabled": true,
+      "severity": "warning",
+      "weight": 2,
+      "maxSharedTokens": 1,
+      "requireSharedToken": true
+    }
+  },
+  "sourcePairings": {
+    "enabled": true,
+    "severity": "warning",
+    "weight": 4,
+    "anomalousCategories": [
+      "财经",
+      "基金",
+      "贷款",
+      "信贷",
+      "汇市",
+      "期货",
+      "债券",
+      "债市",
+      "私募",
+      "金融",
+      "证券",
+      "税务",
+      "投行",
+      "股票",
+      "港股",
+      "财经动态",
+      "财富"
+    ],
+    "anomalousLabel": "finance-source-lottery-content",
+    "groups": [
+      {
+        "id": "news-portal-finance",
+        "severity": "warning",
+        "weight": 4,
+        "sources": ["腾讯", "新浪", "搜狐", "网易", "百度", "凤凰", "界面", "澎湃", "36氪", "虎嗅", "头条"],
+        "requireCategory": true
+      },
+      {
+        "id": "video-community-finance",
+        "severity": "warning",
+        "weight": 4,
+        "sources": ["优酷", "爱奇艺", "哔哩", "抖音", "快手", "虎扑", "得物", "知乎", "豆瓣", "即刻", "京东", "亚马逊", "小红书", "脉脉", "360", "搜狗", "顺丰", "阿里巴巴"],
+        "requireCategory": true
+      }
+    ],
+    "tokenOverlap": {
+      "enabled": true,
+      "severity": "info",
+      "weight": 2,
+      "maxJaccard": 0.34,
+      "minChannelTokens": 2
+    }
+  },
+  "riskPhrases": {
+    "enabled": true,
+    "scope": ["title", "normalizedTitle", "topic"],
+    "categories": [
+      {
+        "id": "guaranteed-win",
+        "label": "必中/必胜类绝对收益承诺",
+        "severity": "critical",
+        "weight": 6,
+        "phrases": ["必中", "必胜", "包中", "稳赢", "必赢", "稳赚", "必赚", "包赔", "保赚", "稳中", "稳赚不赔"]
+      },
+      {
+        "id": "guaranteed-win-patterns",
+        "label": "期数+必中组合表述",
+        "severity": "critical",
+        "weight": 6,
+        "patterns": ["\\d+\\s*期\\s*必中", "天\\s*天\\s*必中", "每\\s*期\\s*必中"]
+      },
+      {
+        "id": "recovery",
+        "label": "回血/上岸诱导表述",
+        "severity": "critical",
+        "weight": 5,
+        "phrases": ["回血", "上岸", "回本计划", "回本打法", "带赚", "带赚包赔", "稳回血"]
+      },
+      {
+        "id": "martingale",
+        "label": "倍投/追号/翻倍投注表述",
+        "severity": "warning",
+        "weight": 4,
+        "phrases": ["倍投", "追号", "翻倍投", "倍投方案", "倍投公式", "超级倍投", "对刷", "套利"]
+      }
+    ]
+  },
+  "limits": {
+    "maxFindingsPerDocument": 100,
+    "maxQuarantineFiles": 5000
+  }
+}
