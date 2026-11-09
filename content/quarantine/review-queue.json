@@ -1,0 +1,1511 @@
+{
+  "version": 1,
+  "generatedAt": "2026-11-23T08:20:14.000Z",
+  "encoding": "UTF-8",
+  "sourceReport": "content/quality-report.json",
+  "description": "人工复核队列：仅记录隔离副本与复核决定，原始归档 content/raw/ 保持不变。",
+  "count": 58,
+  "allowedStatuses": [
+    "open",
+    "approved",
+    "rejected",
+    "escalated"
+  ],
+  "items": [
+    {
+      "path": "content/raw/2026今日公告：大发单双大小技巧-凤凰债市.md",
+      "quarantineCopy": "content/quarantine/2026今日公告：大发单双大小技巧-凤凰债市.md",
+      "originalSha256": "d4ecab15bc4ca08e1199c6c78da631d61c3451d6561e294df79caaa37e600a73",
+      "score": 10,
+      "severity": "warning",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "source-group:news-portal-finance"
+      ],
+      "ruleIds": [
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH",
+        "Q_SOURCE_GROUP_ANOMALY"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00017",
+        "QF-00018",
+        "QF-00019"
+      ]
+    },
+    {
+      "path": "content/raw/2026今日洞察：快3稳赢计划qq群-爱奇艺回望.md",
+      "quarantineCopy": "content/quarantine/2026今日洞察：快3稳赢计划qq群-爱奇艺回望.md",
+      "originalSha256": "c7ad658b7f12eb462b751531815e26ec5252e04790d5572b2fb88f7d3f1e2926",
+      "score": 14,
+      "severity": "critical",
+      "categories": [
+        "channel-source-mismatch",
+        "duplicate-title",
+        "risk:guaranteed-win"
+      ],
+      "ruleIds": [
+        "Q_DUPLICATE_TITLE",
+        "Q_RISK_PHRASE",
+        "Q_SOURCE_CHANNEL_MISMATCH"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00026",
+        "QF-00027",
+        "QF-00028",
+        "QF-00029"
+      ]
+    },
+    {
+      "path": "content/raw/2026今日简报：幸运快3大小单双包赔-搜狗曲艺.md",
+      "quarantineCopy": "content/quarantine/2026今日简报：幸运快3大小单双包赔-搜狗曲艺.md",
+      "originalSha256": "8d3a8d9fc72063613217731b9dfca392e06ef238cde8fa9c94ccb4b47b63d53d",
+      "score": 8,
+      "severity": "critical",
+      "categories": [
+        "channel-source-mismatch",
+        "risk:guaranteed-win"
+      ],
+      "ruleIds": [
+        "Q_RISK_PHRASE",
+        "Q_SOURCE_CHANNEL_MISMATCH"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00033",
+        "QF-00034"
+      ]
+    },
+    {
+      "path": "content/raw/2026价值全攻略：1分快3单双最简单三个公式-阿里巴巴期货.md",
+      "quarantineCopy": "content/quarantine/2026价值全攻略：1分快3单双最简单三个公式-阿里巴巴期货.md",
+      "originalSha256": "1664ab372f09a35808772fb49c84f1192483d157b050755df654bcc0f45c0930",
+      "score": 10,
+      "severity": "warning",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "source-group:video-community-finance"
+      ],
+      "ruleIds": [
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH",
+        "Q_SOURCE_GROUP_ANOMALY"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00039",
+        "QF-00040",
+        "QF-00041"
+      ]
+    },
+    {
+      "path": "content/raw/2026优质指南：大发跟导师买彩带赚包赔-阿里巴巴基金.md",
+      "quarantineCopy": "content/quarantine/2026优质指南：大发跟导师买彩带赚包赔-阿里巴巴基金.md",
+      "originalSha256": "8da7532a5dc01ff1a0e11a84cf71979930bd0aec9e1d2c3e09bee11aa12f8b61",
+      "score": 21,
+      "severity": "critical",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "risk:guaranteed-win",
+        "risk:recovery",
+        "source-group:video-community-finance"
+      ],
+      "ruleIds": [
+        "Q_RISK_PHRASE",
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH",
+        "Q_SOURCE_GROUP_ANOMALY"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00044",
+        "QF-00045",
+        "QF-00046",
+        "QF-00047",
+        "QF-00048"
+      ]
+    },
+    {
+      "path": "content/raw/2026前瞻汇总：快3如何看和值大小走势-虎扑基金.md",
+      "quarantineCopy": "content/quarantine/2026前瞻汇总：快3如何看和值大小走势-虎扑基金.md",
+      "originalSha256": "9332b274aa65d97efaa53136c06263b45a0ba0e75f998faaf0fec89df20832d9",
+      "score": 10,
+      "severity": "warning",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "source-group:video-community-finance"
+      ],
+      "ruleIds": [
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH",
+        "Q_SOURCE_GROUP_ANOMALY"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00067",
+        "QF-00068",
+        "QF-00069"
+      ]
+    },
+    {
+      "path": "content/raw/2026官方专区：龙虎稳赢的8个口诀-期货财经.md",
+      "quarantineCopy": "content/quarantine/2026官方专区：龙虎稳赢的8个口诀-期货财经.md",
+      "originalSha256": "38ddaa53280ee47d681075bcec4137016836bb7804d828a26c23837fd0ae2d20",
+      "score": 8,
+      "severity": "critical",
+      "categories": [
+        "channel-source-mismatch",
+        "risk:guaranteed-win"
+      ],
+      "ruleIds": [
+        "Q_RISK_PHRASE",
+        "Q_SOURCE_CHANNEL_MISMATCH"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00087",
+        "QF-00088"
+      ]
+    },
+    {
+      "path": "content/raw/2026官方保障：幸运快3单双倍投计划-每日财经.md",
+      "quarantineCopy": "content/quarantine/2026官方保障：幸运快3单双倍投计划-每日财经.md",
+      "originalSha256": "47d8e7c20e1e58c34b8eab1fa07b7154849caadf2673373863dfdb995e00e5d3",
+      "score": 10,
+      "severity": "warning",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "risk:martingale"
+      ],
+      "ruleIds": [
+        "Q_RISK_PHRASE",
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00093",
+        "QF-00094",
+        "QF-00095"
+      ]
+    },
+    {
+      "path": "content/raw/2026官方提案：一分钟PK10稳中计划-顺丰百科.md",
+      "quarantineCopy": "content/quarantine/2026官方提案：一分钟PK10稳中计划-顺丰百科.md",
+      "originalSha256": "d9f0be280d84d8baed262fb3f2a4c06d149791e5a44bf77346d5bf23c7041112",
+      "score": 8,
+      "severity": "critical",
+      "categories": [
+        "channel-source-mismatch",
+        "risk:guaranteed-win"
+      ],
+      "ruleIds": [
+        "Q_RISK_PHRASE",
+        "Q_SOURCE_CHANNEL_MISMATCH"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00123",
+        "QF-00124"
+      ]
+    },
+    {
+      "path": "content/raw/2026官方检查：168赛车飞艇群-智慧财经.md",
+      "quarantineCopy": "content/quarantine/2026官方检查：168赛车飞艇群-智慧财经.md",
+      "originalSha256": "74ae9e6577a6692d71f4eccc590df01bfeb568fc71425fa84b983cba6315bdef",
+      "score": 12,
+      "severity": "warning",
+      "categories": [
+        "channel-source-mismatch",
+        "duplicate-title",
+        "finance-source-lottery-content"
+      ],
+      "ruleIds": [
+        "Q_DUPLICATE_TITLE",
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00138",
+        "QF-00139",
+        "QF-00140",
+        "QF-00141"
+      ]
+    },
+    {
+      "path": "content/raw/2026官方现场：快3大小单双5期必中-澎湃娱乐.md",
+      "quarantineCopy": "content/quarantine/2026官方现场：快3大小单双5期必中-澎湃娱乐.md",
+      "originalSha256": "eac42e543c875c95a5dcf5df38b415a754d47fa55dabd802565b780b4ec8cce2",
+      "score": 14,
+      "severity": "critical",
+      "categories": [
+        "channel-source-mismatch",
+        "risk:guaranteed-win",
+        "risk:guaranteed-win-patterns"
+      ],
+      "ruleIds": [
+        "Q_RISK_PHRASE",
+        "Q_SOURCE_CHANNEL_MISMATCH"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00147",
+        "QF-00148",
+        "QF-00149"
+      ]
+    },
+    {
+      "path": "content/raw/2026官方签约：大小单双计划软件app稳赚-阿里巴巴美食.md",
+      "quarantineCopy": "content/quarantine/2026官方签约：大小单双计划软件app稳赚-阿里巴巴美食.md",
+      "originalSha256": "138cf99d42ddb7c4bbb1e70cd6102100496b753d6791289988cebdcae516adc0",
+      "score": 8,
+      "severity": "critical",
+      "categories": [
+        "channel-source-mismatch",
+        "risk:guaranteed-win"
+      ],
+      "ruleIds": [
+        "Q_RISK_PHRASE",
+        "Q_SOURCE_CHANNEL_MISMATCH"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00161",
+        "QF-00162"
+      ]
+    },
+    {
+      "path": "content/raw/2026官方观察：大发大小单双必胜公式-360辟谣.md",
+      "quarantineCopy": "content/quarantine/2026官方观察：大发大小单双必胜公式-360辟谣.md",
+      "originalSha256": "7a86a153de207672308334f88a14535a81a5e5567631dbbd5c2bf450afb7f571",
+      "score": 8,
+      "severity": "critical",
+      "categories": [
+        "channel-source-mismatch",
+        "risk:guaranteed-win"
+      ],
+      "ruleIds": [
+        "Q_RISK_PHRASE",
+        "Q_SOURCE_CHANNEL_MISMATCH"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00169",
+        "QF-00170"
+      ]
+    },
+    {
+      "path": "content/raw/2026官方讲堂：快3金牌导师团队最稳计划-顺丰信贷.md",
+      "quarantineCopy": "content/quarantine/2026官方讲堂：快3金牌导师团队最稳计划-顺丰信贷.md",
+      "originalSha256": "80e810b7011c6c0a4b30ad35a9d76ebd367f3beaa7f3222fa76dc2052fe45937",
+      "score": 10,
+      "severity": "warning",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "source-group:video-community-finance"
+      ],
+      "ruleIds": [
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH",
+        "Q_SOURCE_GROUP_ANOMALY"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00171",
+        "QF-00172",
+        "QF-00173"
+      ]
+    },
+    {
+      "path": "content/raw/2026官方高端：快3必中的彩票十大规律-界面收藏.md",
+      "quarantineCopy": "content/quarantine/2026官方高端：快3必中的彩票十大规律-界面收藏.md",
+      "originalSha256": "4fd45c940704a7b3c504cd6bcefaaaf0896859188b707e11adfbcf20406529f1",
+      "score": 8,
+      "severity": "critical",
+      "categories": [
+        "channel-source-mismatch",
+        "risk:guaranteed-win"
+      ],
+      "ruleIds": [
+        "Q_RISK_PHRASE",
+        "Q_SOURCE_CHANNEL_MISMATCH"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00182",
+        "QF-00183"
+      ]
+    },
+    {
+      "path": "content/raw/2026实用手册：3分快3大小单双倍投几期计划-长虹财经.md",
+      "quarantineCopy": "content/quarantine/2026实用手册：3分快3大小单双倍投几期计划-长虹财经.md",
+      "originalSha256": "4471a2e1833febdc5b714c3e292cff3abfef4b962e7932f4baa258eadcaaab1d",
+      "score": 10,
+      "severity": "warning",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "risk:martingale"
+      ],
+      "ruleIds": [
+        "Q_RISK_PHRASE",
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00191",
+        "QF-00192",
+        "QF-00193"
+      ]
+    },
+    {
+      "path": "content/raw/2026年度看点：快3 导师带人倍投赚钱-南方财经.md",
+      "quarantineCopy": "content/quarantine/2026年度看点：快3 导师带人倍投赚钱-南方财经.md",
+      "originalSha256": "30c80ab8499c1ac08c8aa9a42af8fd4b6103ad40a2eeaf2f44efa3b85913eed6",
+      "score": 10,
+      "severity": "warning",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "risk:martingale"
+      ],
+      "ruleIds": [
+        "Q_RISK_PHRASE",
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00205",
+        "QF-00206",
+        "QF-00207"
+      ]
+    },
+    {
+      "path": "content/raw/2026当下热读：快3三期必中稳赢计划群-万邦财经.md",
+      "quarantineCopy": "content/quarantine/2026当下热读：快3三期必中稳赢计划群-万邦财经.md",
+      "originalSha256": "94c07ac842bda40e529906953ef1890b32df2e9ac76f0ad14bcb37b5c03a8182",
+      "score": 12,
+      "severity": "critical",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "risk:guaranteed-win"
+      ],
+      "ruleIds": [
+        "Q_RISK_PHRASE",
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00211",
+        "QF-00212",
+        "QF-00213"
+      ]
+    },
+    {
+      "path": "content/raw/2026必读攻略：中国福彩pk10赛车-头条港股.md",
+      "quarantineCopy": "content/quarantine/2026必读攻略：中国福彩pk10赛车-头条港股.md",
+      "originalSha256": "b4f27479e6c5645c6e1b847aa3345e47c53c943c01eb77f603087e46facd544f",
+      "score": 10,
+      "severity": "warning",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "source-group:news-portal-finance"
+      ],
+      "ruleIds": [
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH",
+        "Q_SOURCE_GROUP_ANOMALY"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00220",
+        "QF-00221",
+        "QF-00222"
+      ]
+    },
+    {
+      "path": "content/raw/2026必读清单：大发倍投顺口溜5期必中-芒果.md",
+      "quarantineCopy": "content/quarantine/2026必读清单：大发倍投顺口溜5期必中-芒果.md",
+      "originalSha256": "9050b6def3637879cbd779310eb4c54a61fc677b1b8baf8f26675ac4fe0d5877",
+      "score": 18,
+      "severity": "critical",
+      "categories": [
+        "channel-source-mismatch",
+        "risk:guaranteed-win",
+        "risk:guaranteed-win-patterns",
+        "risk:martingale"
+      ],
+      "ruleIds": [
+        "Q_RISK_PHRASE",
+        "Q_SOURCE_CHANNEL_MISMATCH"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00223",
+        "QF-00224",
+        "QF-00225",
+        "QF-00226"
+      ]
+    },
+    {
+      "path": "content/raw/2026快速技巧：大发大小单双稳赢3种方法-晨间财经.md",
+      "quarantineCopy": "content/quarantine/2026快速技巧：大发大小单双稳赢3种方法-晨间财经.md",
+      "originalSha256": "297fe5efb459dbc6060e389c3b198f498ea25049f377b9dfa662b808be0ca72b",
+      "score": 12,
+      "severity": "critical",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "risk:guaranteed-win"
+      ],
+      "ruleIds": [
+        "Q_RISK_PHRASE",
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00227",
+        "QF-00228",
+        "QF-00229"
+      ]
+    },
+    {
+      "path": "content/raw/2026指南精要：大发大小单双倍投顺口溜技巧-华汇财经.md",
+      "quarantineCopy": "content/quarantine/2026指南精要：大发大小单双倍投顺口溜技巧-华汇财经.md",
+      "originalSha256": "0653942c8fdff9c5073fbfff6efcba3b7d8ea1f161ecdee736523c83202cb207",
+      "score": 10,
+      "severity": "warning",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "risk:martingale"
+      ],
+      "ruleIds": [
+        "Q_RISK_PHRASE",
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00240",
+        "QF-00241",
+        "QF-00242"
+      ]
+    },
+    {
+      "path": "content/raw/2026提升攻略：大发神彩v8争霸-快手债市.md",
+      "quarantineCopy": "content/quarantine/2026提升攻略：大发神彩v8争霸-快手债市.md",
+      "originalSha256": "0c74c0b29642a928ec0d9ffe9acefb36aed569bd903bc006d165caabbf4d3ce3",
+      "score": 10,
+      "severity": "warning",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "source-group:video-community-finance"
+      ],
+      "ruleIds": [
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH",
+        "Q_SOURCE_GROUP_ANOMALY"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00244",
+        "QF-00245",
+        "QF-00246"
+      ]
+    },
+    {
+      "path": "content/raw/2026本周速览：大小单双回血团队-诚信财经.md",
+      "quarantineCopy": "content/quarantine/2026本周速览：大小单双回血团队-诚信财经.md",
+      "originalSha256": "204f89c4d54a5d914c3bc9a61d33717cfb65cf72c5deeb62fd2921eef7ef0e35",
+      "score": 11,
+      "severity": "critical",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "risk:recovery"
+      ],
+      "ruleIds": [
+        "Q_RISK_PHRASE",
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00285",
+        "QF-00286",
+        "QF-00287"
+      ]
+    },
+    {
+      "path": "content/raw/2026本月看点：快3单双倍投方案表-鼎峰财经.md",
+      "quarantineCopy": "content/quarantine/2026本月看点：快3单双倍投方案表-鼎峰财经.md",
+      "originalSha256": "d063a82b4a0b404f69a53fff6b4f83cabd0bd34ac0c17e6bdbd313e72c2a2c25",
+      "score": 10,
+      "severity": "warning",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "risk:martingale"
+      ],
+      "ruleIds": [
+        "Q_RISK_PHRASE",
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00288",
+        "QF-00289",
+        "QF-00290"
+      ]
+    },
+    {
+      "path": "content/raw/2026权威公告：2026大小单双回血计划-埃及财经.md",
+      "quarantineCopy": "content/quarantine/2026权威公告：2026大小单双回血计划-埃及财经.md",
+      "originalSha256": "56e52d88b76fb46d40595e660bd7e38a5e713cb592966673daece151d5b7557a",
+      "score": 11,
+      "severity": "critical",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "risk:recovery"
+      ],
+      "ruleIds": [
+        "Q_RISK_PHRASE",
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00296",
+        "QF-00297",
+        "QF-00298"
+      ]
+    },
+    {
+      "path": "content/raw/2026核心路径：168 赛车飞艇群-亚马逊彩票.md",
+      "quarantineCopy": "content/quarantine/2026核心路径：168 赛车飞艇群-亚马逊彩票.md",
+      "originalSha256": "0726e118dac6569d50b6e8bbc6800f801a9079f94bda50a54df15c43c9d91986",
+      "score": 8,
+      "severity": "warning",
+      "categories": [
+        "channel-source-mismatch",
+        "duplicate-title"
+      ],
+      "ruleIds": [
+        "Q_DUPLICATE_TITLE",
+        "Q_SOURCE_CHANNEL_MISMATCH"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00314",
+        "QF-00315",
+        "QF-00316"
+      ]
+    },
+    {
+      "path": "content/raw/2026热点消息：大小单双双口诀分类-脉脉汇市.md",
+      "quarantineCopy": "content/quarantine/2026热点消息：大小单双双口诀分类-脉脉汇市.md",
+      "originalSha256": "f3db6c4909c146de613ceecb05e82506027ffa20fa41cf8c60258c1cd7f0dfc0",
+      "score": 10,
+      "severity": "warning",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "source-group:video-community-finance"
+      ],
+      "ruleIds": [
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH",
+        "Q_SOURCE_GROUP_ANOMALY"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00324",
+        "QF-00325",
+        "QF-00326"
+      ]
+    },
+    {
+      "path": "content/raw/2026热点王牌：幸运快3倍投计划软件-财经导航.md",
+      "quarantineCopy": "content/quarantine/2026热点王牌：幸运快3倍投计划软件-财经导航.md",
+      "originalSha256": "70134f59725a6e4ea15eb5492038b9b259493c7c6165a9b6213080c6909f5627",
+      "score": 10,
+      "severity": "warning",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "risk:martingale"
+      ],
+      "ruleIds": [
+        "Q_RISK_PHRASE",
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00327",
+        "QF-00328",
+        "QF-00329"
+      ]
+    },
+    {
+      "path": "content/raw/2026独家解读：大发导师带赚回血上岸计划-家庭财经.md",
+      "quarantineCopy": "content/quarantine/2026独家解读：大发导师带赚回血上岸计划-家庭财经.md",
+      "originalSha256": "1b6bdcece528483f617f123f41d38423a455becde9fa0526de8f557c9b931b1f",
+      "score": 11,
+      "severity": "critical",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "risk:recovery"
+      ],
+      "ruleIds": [
+        "Q_RISK_PHRASE",
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00344",
+        "QF-00345",
+        "QF-00346"
+      ]
+    },
+    {
+      "path": "content/raw/2026科普定局：快3app彩票-搜狗私募.md",
+      "quarantineCopy": "content/quarantine/2026科普定局：快3app彩票-搜狗私募.md",
+      "originalSha256": "0e754bb77d2439c7bff78af901f7fe246b45d40db8e036a28926dcf1effd01a8",
+      "score": 10,
+      "severity": "warning",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "source-group:video-community-finance"
+      ],
+      "ruleIds": [
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH",
+        "Q_SOURCE_GROUP_ANOMALY"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00402",
+        "QF-00403",
+        "QF-00404"
+      ]
+    },
+    {
+      "path": "content/raw/2026科普星球：极速飞艇二维码-爱奇艺基金.md",
+      "quarantineCopy": "content/quarantine/2026科普星球：极速飞艇二维码-爱奇艺基金.md",
+      "originalSha256": "dafc2a7d6847d0fa31b6b36c19e084722010efd61caef5871ee6053caddf7c9a",
+      "score": 10,
+      "severity": "warning",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "source-group:video-community-finance"
+      ],
+      "ruleIds": [
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH",
+        "Q_SOURCE_GROUP_ANOMALY"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00415",
+        "QF-00416",
+        "QF-00417"
+      ]
+    },
+    {
+      "path": "content/raw/2026科普条款：分分彩平台app-快手基金.md",
+      "quarantineCopy": "content/quarantine/2026科普条款：分分彩平台app-快手基金.md",
+      "originalSha256": "1498ef6d82fd6324058946f0030e9e8e663c0b854f1e46590707db8475c6507d",
+      "score": 10,
+      "severity": "warning",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "source-group:video-community-finance"
+      ],
+      "ruleIds": [
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH",
+        "Q_SOURCE_GROUP_ANOMALY"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00423",
+        "QF-00424",
+        "QF-00425"
+      ]
+    },
+    {
+      "path": "content/raw/2026科普热评：快3倍投技巧大全-中航财经.md",
+      "quarantineCopy": "content/quarantine/2026科普热评：快3倍投技巧大全-中航财经.md",
+      "originalSha256": "cb30b7aba3b94cafcf3b3a8e0724f0ad5baa2d390d6231330b2c64c0d18aec53",
+      "score": 10,
+      "severity": "warning",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "risk:martingale"
+      ],
+      "ruleIds": [
+        "Q_RISK_PHRASE",
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00434",
+        "QF-00435",
+        "QF-00436"
+      ]
+    },
+    {
+      "path": "content/raw/2026科普陪跑：大发大小单双公式技巧-知乎财经.md",
+      "quarantineCopy": "content/quarantine/2026科普陪跑：大发大小单双公式技巧-知乎财经.md",
+      "originalSha256": "c563019e71546c4227b79e27005e024d4210b759edaf13a496bc099ecf6a7c24",
+      "score": 10,
+      "severity": "warning",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "source-group:video-community-finance"
+      ],
+      "ruleIds": [
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH",
+        "Q_SOURCE_GROUP_ANOMALY"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00467",
+        "QF-00468",
+        "QF-00469"
+      ]
+    },
+    {
+      "path": "content/raw/2026秒懂回顾：快3计划软件手机版-知乎税务.md",
+      "quarantineCopy": "content/quarantine/2026秒懂回顾：快3计划软件手机版-知乎税务.md",
+      "originalSha256": "bb2ea67675888ad5e3b52200b409ea03610f6c9f8bde7cf3cfb526727d100dd2",
+      "score": 10,
+      "severity": "warning",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "source-group:video-community-finance"
+      ],
+      "ruleIds": [
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH",
+        "Q_SOURCE_GROUP_ANOMALY"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00483",
+        "QF-00484",
+        "QF-00485"
+      ]
+    },
+    {
+      "path": "content/raw/2026秒懂心理：大发单双和大小必中技巧-理财财经.md",
+      "quarantineCopy": "content/quarantine/2026秒懂心理：大发单双和大小必中技巧-理财财经.md",
+      "originalSha256": "18e1278a96d9573bf310d6d9f920631abbd97e4573f2fa2b7dde568163233571",
+      "score": 12,
+      "severity": "critical",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "risk:guaranteed-win"
+      ],
+      "ruleIds": [
+        "Q_RISK_PHRASE",
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00487",
+        "QF-00488",
+        "QF-00489"
+      ]
+    },
+    {
+      "path": "content/raw/2026秒懂栏目：快3倍投5期计划-即刻基金.md",
+      "quarantineCopy": "content/quarantine/2026秒懂栏目：快3倍投5期计划-即刻基金.md",
+      "originalSha256": "b07f26e3cae2a218a8b30c7da9a776c6b7a3b9d345793d86acf9e0bd6496f75c",
+      "score": 14,
+      "severity": "warning",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "risk:martingale",
+        "source-group:video-community-finance"
+      ],
+      "ruleIds": [
+        "Q_RISK_PHRASE",
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH",
+        "Q_SOURCE_GROUP_ANOMALY"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00497",
+        "QF-00498",
+        "QF-00499",
+        "QF-00500"
+      ]
+    },
+    {
+      "path": "content/raw/2026秒懂论坛：快3稳赢计划qq群-谷歌旅游.md",
+      "quarantineCopy": "content/quarantine/2026秒懂论坛：快3稳赢计划qq群-谷歌旅游.md",
+      "originalSha256": "195ea0b76794beab13bf05deff5773ba8fb5ab50f91af35c404445f88cc17a4f",
+      "score": 14,
+      "severity": "critical",
+      "categories": [
+        "channel-source-mismatch",
+        "duplicate-title",
+        "risk:guaranteed-win"
+      ],
+      "ruleIds": [
+        "Q_DUPLICATE_TITLE",
+        "Q_RISK_PHRASE",
+        "Q_SOURCE_CHANNEL_MISMATCH"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00514",
+        "QF-00515",
+        "QF-00516",
+        "QF-00517"
+      ]
+    },
+    {
+      "path": "content/raw/2026秒懂通透：幸运快3赚钱包赔计划-头条财报.md",
+      "quarantineCopy": "content/quarantine/2026秒懂通透：幸运快3赚钱包赔计划-头条财报.md",
+      "originalSha256": "d6aa8efe4388616b882a9f20ce6bc93b7988143a80ee5cce940161033ab539e3",
+      "score": 8,
+      "severity": "critical",
+      "categories": [
+        "channel-source-mismatch",
+        "risk:guaranteed-win"
+      ],
+      "ruleIds": [
+        "Q_RISK_PHRASE",
+        "Q_SOURCE_CHANNEL_MISMATCH"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00521",
+        "QF-00522"
+      ]
+    },
+    {
+      "path": "content/raw/2026第一人选：幸运快3app下载平台-凤凰信贷.md",
+      "quarantineCopy": "content/quarantine/2026第一人选：幸运快3app下载平台-凤凰信贷.md",
+      "originalSha256": "79b021bd0a4be2708041736e1391f8fbbeafeec0efc9fa8f4300f7c9b465b7f4",
+      "score": 10,
+      "severity": "warning",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "source-group:news-portal-finance"
+      ],
+      "ruleIds": [
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH",
+        "Q_SOURCE_GROUP_ANOMALY"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00530",
+        "QF-00531",
+        "QF-00532"
+      ]
+    },
+    {
+      "path": "content/raw/2026第一养老：极速PK10怎么玩才能赚钱-阿里巴巴汇市.md",
+      "quarantineCopy": "content/quarantine/2026第一养老：极速PK10怎么玩才能赚钱-阿里巴巴汇市.md",
+      "originalSha256": "139e98df199d17dceb66a5818a9fa672805412a44f2a51fe19eccbdea0e726b5",
+      "score": 10,
+      "severity": "warning",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "source-group:video-community-finance"
+      ],
+      "ruleIds": [
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH",
+        "Q_SOURCE_GROUP_ANOMALY"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00541",
+        "QF-00542",
+        "QF-00543"
+      ]
+    },
+    {
+      "path": "content/raw/2026第一合集：大小单双回血技巧顺口溜-未来财经.md",
+      "quarantineCopy": "content/quarantine/2026第一合集：大小单双回血技巧顺口溜-未来财经.md",
+      "originalSha256": "c2bd670cd0383a41d55178bf0df2193012f77f5aa2717f0d8a5f24ce62c00211",
+      "score": 11,
+      "severity": "critical",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "risk:recovery"
+      ],
+      "ruleIds": [
+        "Q_RISK_PHRASE",
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00549",
+        "QF-00550",
+        "QF-00551"
+      ]
+    },
+    {
+      "path": "content/raw/2026第一展望：快3高手免费交流群-头条财经.md",
+      "quarantineCopy": "content/quarantine/2026第一展望：快3高手免费交流群-头条财经.md",
+      "originalSha256": "463cfb9d502c30d2e1cf12ec3fa060225ea0f286625cafdc5edce6ae45852601",
+      "score": 10,
+      "severity": "warning",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "source-group:news-portal-finance"
+      ],
+      "ruleIds": [
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH",
+        "Q_SOURCE_GROUP_ANOMALY"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00552",
+        "QF-00553",
+        "QF-00554"
+      ]
+    },
+    {
+      "path": "content/raw/2026第一战略：大发分分彩预测-优酷私募.md",
+      "quarantineCopy": "content/quarantine/2026第一战略：大发分分彩预测-优酷私募.md",
+      "originalSha256": "a4b53a6c9c1a10641fce6ed3a8a726cbb626fcfa72fe34385b638ff5ea4b6443",
+      "score": 10,
+      "severity": "warning",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "source-group:video-community-finance"
+      ],
+      "ruleIds": [
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH",
+        "Q_SOURCE_GROUP_ANOMALY"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00558",
+        "QF-00559",
+        "QF-00560"
+      ]
+    },
+    {
+      "path": "content/raw/2026第一方案：幸运快3大小单双倍投公式-宏图财经.md",
+      "quarantineCopy": "content/quarantine/2026第一方案：幸运快3大小单双倍投公式-宏图财经.md",
+      "originalSha256": "805f603925236719a6c87395abc374eb12bd1c8a5915c18aec24a92bb93a9d41",
+      "score": 10,
+      "severity": "warning",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "risk:martingale"
+      ],
+      "ruleIds": [
+        "Q_RISK_PHRASE",
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00567",
+        "QF-00568",
+        "QF-00569"
+      ]
+    },
+    {
+      "path": "content/raw/2026第一选择：极速pk10是国家允许的吗-搜狗信贷.md",
+      "quarantineCopy": "content/quarantine/2026第一选择：极速pk10是国家允许的吗-搜狗信贷.md",
+      "originalSha256": "52b692a28bfbe88b0264114b59d9799d604e729ba6afa16ae18cd861c693df4a",
+      "score": 10,
+      "severity": "warning",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "source-group:video-community-finance"
+      ],
+      "ruleIds": [
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH",
+        "Q_SOURCE_GROUP_ANOMALY"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00594",
+        "QF-00595",
+        "QF-00596"
+      ]
+    },
+    {
+      "path": "content/raw/2026第一预判：亚洲必赢手机安装-中联财经.md",
+      "quarantineCopy": "content/quarantine/2026第一预判：亚洲必赢手机安装-中联财经.md",
+      "originalSha256": "4bd478e13e73afa147f199b7d98434011204966205118a63a8001d5c683fc72a",
+      "score": 8,
+      "severity": "critical",
+      "categories": [
+        "channel-source-mismatch",
+        "risk:guaranteed-win"
+      ],
+      "ruleIds": [
+        "Q_RISK_PHRASE",
+        "Q_SOURCE_CHANNEL_MISMATCH"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00597",
+        "QF-00598"
+      ]
+    },
+    {
+      "path": "content/raw/2026精选聚焦：回血上岸计划导师qq群-澎湃债市.md",
+      "quarantineCopy": "content/quarantine/2026精选聚焦：回血上岸计划导师qq群-澎湃债市.md",
+      "originalSha256": "68a18941672c0a923512aeb0752bbea5d69b7b5cef62e571f4ad2d98d151565f",
+      "score": 15,
+      "severity": "critical",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "risk:recovery",
+        "source-group:news-portal-finance"
+      ],
+      "ruleIds": [
+        "Q_RISK_PHRASE",
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH",
+        "Q_SOURCE_GROUP_ANOMALY"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00617",
+        "QF-00618",
+        "QF-00619",
+        "QF-00620"
+      ]
+    },
+    {
+      "path": "content/raw/2026经验复盘：快3大单小双导师带计划稳赚-优酷并购.md",
+      "quarantineCopy": "content/quarantine/2026经验复盘：快3大单小双导师带计划稳赚-优酷并购.md",
+      "originalSha256": "b4d674444a1362cf903c59239d8d067fdcc271369f6aee2304b34db83632ae29",
+      "score": 8,
+      "severity": "critical",
+      "categories": [
+        "channel-source-mismatch",
+        "risk:guaranteed-win"
+      ],
+      "ruleIds": [
+        "Q_RISK_PHRASE",
+        "Q_SOURCE_CHANNEL_MISMATCH"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00624",
+        "QF-00625"
+      ]
+    },
+    {
+      "path": "content/raw/2026网络洞察：大发彩票最新版下载-小红书港股.md",
+      "quarantineCopy": "content/quarantine/2026网络洞察：大发彩票最新版下载-小红书港股.md",
+      "originalSha256": "59e84ea912b22f31d359e140789d8e538508f555f6bec424647c16927ba646a3",
+      "score": 10,
+      "severity": "warning",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "source-group:video-community-finance"
+      ],
+      "ruleIds": [
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH",
+        "Q_SOURCE_GROUP_ANOMALY"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00628",
+        "QF-00629",
+        "QF-00630"
+      ]
+    },
+    {
+      "path": "content/raw/2026行业知识汇：手机怎么购买正规彩票-虎扑基金.md",
+      "quarantineCopy": "content/quarantine/2026行业知识汇：手机怎么购买正规彩票-虎扑基金.md",
+      "originalSha256": "d6d0054b2571d202436558360108078d5aa387d3cd88aca1d55e092499e2bc5d",
+      "score": 10,
+      "severity": "warning",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "source-group:video-community-finance"
+      ],
+      "ruleIds": [
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH",
+        "Q_SOURCE_GROUP_ANOMALY"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00642",
+        "QF-00643",
+        "QF-00644"
+      ]
+    },
+    {
+      "path": "content/raw/2026观澜：一分赛车技巧方法-优酷汇市.md",
+      "quarantineCopy": "content/quarantine/2026观澜：一分赛车技巧方法-优酷汇市.md",
+      "originalSha256": "1f4c41656c55391cfe69b576491242b05cdfed512e16fb14615100dafc8625ba",
+      "score": 8,
+      "severity": "warning",
+      "categories": [
+        "finance-source-lottery-content",
+        "source-group:video-community-finance"
+      ],
+      "ruleIds": [
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_GROUP_ANOMALY"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00646",
+        "QF-00647"
+      ]
+    },
+    {
+      "path": "content/raw/2026认知允渡：极速快3500元倍投16期方案-小红书港股.md",
+      "quarantineCopy": "content/quarantine/2026认知允渡：极速快3500元倍投16期方案-小红书港股.md",
+      "originalSha256": "0989ec072baaa5673a0519e835b39922f79fc0be84458d2ee8dfc576a091b29e",
+      "score": 14,
+      "severity": "warning",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "risk:martingale",
+        "source-group:video-community-finance"
+      ],
+      "ruleIds": [
+        "Q_RISK_PHRASE",
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH",
+        "Q_SOURCE_GROUP_ANOMALY"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00650",
+        "QF-00651",
+        "QF-00652",
+        "QF-00653"
+      ]
+    },
+    {
+      "path": "content/raw/2026进阶课堂：分享大小单双回血技术-知乎港股.md",
+      "quarantineCopy": "content/quarantine/2026进阶课堂：分享大小单双回血技术-知乎港股.md",
+      "originalSha256": "a3881d480b5c21a6290535b5a176e43f4be406f3b5964a2b0c15d3bb6a88c0f4",
+      "score": 15,
+      "severity": "critical",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "risk:recovery",
+        "source-group:video-community-finance"
+      ],
+      "ruleIds": [
+        "Q_RISK_PHRASE",
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH",
+        "Q_SOURCE_GROUP_ANOMALY"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00669",
+        "QF-00670",
+        "QF-00671",
+        "QF-00672"
+      ]
+    },
+    {
+      "path": "content/raw/2026重点观察：快3最稳带赚钱计划导师-早报财经.md",
+      "quarantineCopy": "content/quarantine/2026重点观察：快3最稳带赚钱计划导师-早报财经.md",
+      "originalSha256": "8214206f6a94f82c034487aaa956bdecad259dfe0cfb917c347c07b4878ab2a7",
+      "score": 11,
+      "severity": "critical",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "risk:recovery"
+      ],
+      "ruleIds": [
+        "Q_RISK_PHRASE",
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00684",
+        "QF-00685",
+        "QF-00686"
+      ]
+    },
+    {
+      "path": "content/raw/2026风险公迅：大小和单双带赚包赔-新浪舆情.md",
+      "quarantineCopy": "content/quarantine/2026风险公迅：大小和单双带赚包赔-新浪舆情.md",
+      "originalSha256": "28dfbb3c931ee1dd52831243863324b4d7f9b82ac79126014c8b72f344555dfe",
+      "score": 13,
+      "severity": "critical",
+      "categories": [
+        "channel-source-mismatch",
+        "risk:guaranteed-win",
+        "risk:recovery"
+      ],
+      "ruleIds": [
+        "Q_RISK_PHRASE",
+        "Q_SOURCE_CHANNEL_MISMATCH"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00695",
+        "QF-00696",
+        "QF-00697"
+      ]
+    },
+    {
+      "path": "content/raw/2026首发研析：幸运大发大小单双打法教程-澎湃期货.md",
+      "quarantineCopy": "content/quarantine/2026首发研析：幸运大发大小单双打法教程-澎湃期货.md",
+      "originalSha256": "a50b700ef11edee69e72dfe089a19136271fbd2982ef0bc3e1daf42300f545d6",
+      "score": 10,
+      "severity": "warning",
+      "categories": [
+        "channel-source-mismatch",
+        "finance-source-lottery-content",
+        "source-group:news-portal-finance"
+      ],
+      "ruleIds": [
+        "Q_SOURCE_CATEGORY_ANOMALY",
+        "Q_SOURCE_CHANNEL_MISMATCH",
+        "Q_SOURCE_GROUP_ANOMALY"
+      ],
+      "status": "open",
+      "reviewer": null,
+      "note": "",
+      "decidedAt": null,
+      "findingIds": [
+        "QF-00700",
+        "QF-00701",
+        "QF-00702"
+      ]
+    }
+  ]
+}
