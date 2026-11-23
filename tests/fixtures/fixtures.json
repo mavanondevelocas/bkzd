@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "encoding": "UTF-8",
+  "generatedAt": "2026-12-03T00:00:00.000Z",
+  "description": "Deterministic test fixtures covering valid documents and boundary failures. Bodies are UTF-8 unless fixture.hex says otherwise.",
+  "fixtures": [
+    {
+      "id": "valid-basic",
+      "category": "valid",
+      "fileName": "2026百度经验：大小单双回血攻略-网易财经.md",
+      "path": "content/raw/2026百度经验：大小单双回血攻略-网易财经.md",
+      "body": "# 大小单双回血攻略\n\n正文内容，供解析与标题提取使用。\n",
+      "expected": {
+        "parse": true,
+        "year": 2026,
+        "channel": "百度经验",
+        "topic": "大小单双回血攻略",
+        "source": "网易财经",
+        "titleOrigin": "body",
+        "title": "大小单双回血攻略"
+      }
+    },
+    {
+      "id": "valid-no-year",
+      "category": "valid",
+      "fileName": "百度经验：快3计划-新浪财经.md",
+      "path": "content/raw/百度经验：快3计划-新浪财经.md",
+      "body": "",
+      "expected": {
+        "parse": true,
+        "year": null,
+        "channel": "百度经验",
+        "topic": "快3计划",
+        "source": "新浪财经",
+        "titleOrigin": "filename"
+      }
+    },
+    {
+      "id": "valid-fullwidth-digits",
+      "category": "valid",
+      "fileName": "２０２６头条：快３必中计划-搜狐财经.md",
+      "path": "content/raw/２０２６头条：快３必中计划-搜狐财经.md",
+      "body": "## 快3必中计划\n",
+      "expected": {
+        "parse": true,
+        "year": 2026,
+        "channel": "头条",
+        "topic": "快3必中计划",
+        "source": "搜狐财经",
+        "titleOrigin": "body"
+      }
+    },
+    {
+      "id": "valid-hyphen-in-topic",
+      "category": "valid",
+      "fileName": "2026科普-课堂：PK10-稳赢技巧-凤凰财经.md",
+      "path": "content/raw/2026科普-课堂：PK10-稳赢技巧-凤凰财经.md",
+      "body": "PK10-稳赢技巧\n",
+      "expected": {
+        "parse": true,
+        "year": 2026,
+        "channel": "科普-课堂",
+        "topic": "PK10-稳赢技巧",
+        "source": "凤凰财经"
+      }
+    },
+    {
+      "id": "valid-unicode-nfc",
+      "category": "valid",
+      "fileName": "2026专题：éxample-腾讯财经.md",
+      "path": "content/raw/2026专题：éxample-腾讯财经.md",
+      "body": "# éxample\n",
+      "expected": {
+        "parse": true,
+        "year": 2026,
+        "channel": "专题",
+        "topic": "éxample",
+        "source": "腾讯财经"
+      }
+    },
+    {
+      "id": "malformed-no-colon",
+      "category": "malformed-filename",
+      "fileName": "2026无分隔符文件名.md",
+      "path": "content/raw/2026无分隔符文件名.md",
+      "body": "无分隔符\n",
+      "expected": { "parse": false }
+    },
+    {
+      "id": "malformed-no-source",
+      "category": "malformed-filename",
+      "fileName": "2026栏目：只有主题.md",
+      "path": "content/raw/2026栏目：只有主题.md",
+      "body": "只有主题\n",
+      "expected": { "parse": false }
+    },
+    {
+      "id": "malformed-empty-topic",
+      "category": "malformed-filename",
+      "fileName": "2026栏目：-网易财经.md",
+      "path": "content/raw/2026栏目：-网易财经.md",
+      "body": "空主题\n",
+      "expected": { "parse": false }
+    },
+    {
+      "id": "malformed-empty-channel",
+      "category": "malformed-filename",
+      "fileName": "2026：快3计划-网易财经.md",
+      "path": "content/raw/2026：快3计划-网易财经.md",
+      "body": "空频道\n",
+      "expected": { "parse": false }
+    },
+    {
+      "id": "malformed-wrong-extension",
+      "category": "malformed-filename",
+      "fileName": "2026栏目：快3计划-网易财经.txt",
+      "path": "content/raw/2026栏目：快3计划-网易财经.txt",
+      "body": "非 Markdown 扩展名\n",
+      "expected": { "parse": false }
+    },
+    {
+      "id": "date-too-early",
+      "category": "illegal-date",
+      "fileName": "1899旧闻：快3计划-网易财经.md",
+      "path": "content/raw/1899旧闻：快3计划-网易财经.md",
+      "body": "早于 1900 年\n",
+      "expected": { "parse": false }
+    },
+    {
+      "id": "date-too-late",
+      "category": "illegal-date",
+      "fileName": "2101未来：快3计划-网易财经.md",
+      "path": "content/raw/2101未来：快3计划-网易财经.md",
+      "body": "晚于 2100 年\n",
+      "expected": { "parse": false }
+    },
+    {
+      "id": "date-invalid-month",
+      "category": "illegal-date",
+      "fileName": "202613：快3计划-网易财经.md",
+      "path": "content/raw/202613：快3计划-网易财经.md",
+      "body": "伪年份\n",
+      "expected": { "parse": false }
+    },
+    {
+      "id": "duplicate-key-a",
+      "category": "duplicate-key",
+      "fileName": "2026经验：同一主题-新浪财经.md",
+      "path": "content/raw/2026经验：同一主题-新浪财经.md",
+      "body": "# 同一主题 A\n",
+      "expected": { "parse": true }
+    },
+    {
+      "id": "duplicate-key-b",
+      "category": "duplicate-key",
+      "fileName": "2026经验：同一主题-新浪财经.md",
+      "path": "content/raw/2026经验：同一主题-新浪财经.md",
+      "body": "# 同一主题 B\n",
+      "expected": { "parse": true, "duplicateKeyOf": "duplicate-key-a" }
+    },
+    {
+      "id": "path-traversal-dotdot",
+      "category": "path-traversal",
+      "fileName": "2026穿越：快3计划-网易财经.md",
+      "path": "content/raw/../escape/2026穿越：快3计划-网易财经.md",
+      "body": "路径穿越\n",
+      "expected": { "parse": true, "validPath": false }
+    },
+    {
+      "id": "path-traversal-encoded",
+      "category": "path-traversal",
+      "fileName": "2026穿越：编码-网易财经.md",
+      "path": "content/raw/%2e%2e/2026穿越：编码-网易财经.md",
+      "body": "URL 编码穿越\n",
+      "expected": { "parse": true, "validPath": false }
+    },
+    {
+      "id": "path-traversal-nested",
+      "category": "path-traversal",
+      "fileName": "2026嵌套：快3计划-网易财经.md",
+      "path": "content/raw/sub/2026嵌套：快3计划-网易财经.md",
+      "body": "嵌套路径\n",
+      "expected": { "parse": true, "validPath": false }
+    },
+    {
+      "id": "invalid-utf8",
+      "category": "invalid-encoding",
+      "fileName": "2026乱码：非法字节-网易财经.md",
+      "path": "content/raw/2026乱码：非法字节-网易财经.md",
+      "hex": "2320fffe80e4b880e8a1a8",
+      "expected": { "parse": true, "validUtf8": false }
+    },
+    {
+      "id": "unsupported-encoding",
+      "category": "invalid-encoding",
+      "fileName": "2026编码：GBK-网易财经.md",
+      "path": "content/raw/2026编码：GBK-网易财经.md",
+      "body": "# GBK 声明\n",
+      "encoding": "GBK",
+      "expected": { "parse": true, "validEncoding": false }
+    },
+    {
+      "id": "empty-file",
+      "category": "empty-file",
+      "fileName": "2026空文件：无正文-网易财经.md",
+      "path": "content/raw/2026空文件：无正文-网易财经.md",
+      "body": "",
+      "expected": { "parse": true, "emptyBody": true, "titleOrigin": "filename" }
+    },
+    {
+      "id": "whitespace-only-file",
+      "category": "empty-file",
+      "fileName": "2026空白：仅空格-网易财经.md",
+      "path": "content/raw/2026空白：仅空格-网易财经.md",
+      "body": "   \r\n\t \n",
+      "expected": { "parse": true, "emptyBody": false, "titleOrigin": "filename" }
+    }
+  ]
+}
