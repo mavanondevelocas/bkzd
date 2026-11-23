@@ -1,0 +1,47 @@
+{
+  "$schema": "./test-policy.schema.json",
+  "version": 1,
+  "description": "Coverage gates, snapshot policy and fixture contract for unit tests.",
+  "runner": {
+    "command": "node --test --experimental-test-coverage tests/unit/*.test.mjs",
+    "testGlob": "tests/unit/*.test.mjs",
+    "snapshotGlob": "tests/snapshots/*.json"
+  },
+  "coverage": {
+    "enabled": true,
+    "minLines": 60,
+    "minBranches": 45,
+    "minFunctions": 60,
+    "scope": [
+      "src/core/parser/",
+      "src/core/normalize/",
+      "src/core/validation/",
+      "src/core/pipeline/",
+      "src/core/quality/",
+      "src/cli/"
+    ]
+  },
+  "snapshots": {
+    "enabled": true,
+    "dir": "tests/snapshots",
+    "allowUpdateEnv": "BKZD_UPDATE_SNAPSHOTS",
+    "files": [
+      "index.json",
+      "quality-report.json",
+      "cli-exit-codes.json"
+    ]
+  },
+  "fixtures": {
+    "dir": "tests/fixtures",
+    "categories": [
+      "valid",
+      "malformed-filename",
+      "illegal-date",
+      "duplicate-key",
+      "path-traversal",
+      "invalid-encoding",
+      "empty-file"
+    ],
+    "manifestVersion": 1
+  }
+}
