@@ -59,6 +59,35 @@ node --test tests/
 }
 ```
 
+## 校验、索引与发布
+
+环境要求：Node.js 22+（使用内置 ESM 与 `node:test`，无第三方依赖）。
+
+```bash
+# 格式化检查（只检查不写盘）
+node scripts/check-format.mjs
+
+# 静态检查（未使用变量、禁止模式、行尾空白等）
+node scripts/lint.mjs
+
+# 内容清单与结构化索引的 schema 校验
+node scripts/validate-schema.mjs
+
+# 单元测试
+node --test tests/
+
+# 确定性重建所有派生索引（可重复执行，输出字节级一致）
+node scripts/build-index.mjs --check
+
+# 端到端 clean-build：在临时目录中从零重建并比对确定性
+node scripts/clean-build.mjs
+
+# 发布前完整检查清单（执行以上全部检查）
+node scripts/release-check.mjs
+```
+
+CI（`.github/workflows/ci.yml`）在推送与 PR 时依次执行格式化检查、静态检查、schema 校验、单元测试、确定性索引重建与 clean-build 验证；任何一步失败即阻断合并。发布前请运行 `node scripts/release-check.mjs`，并核对 `docs/RELEASE_CHECKLIST.md`。
+
 ## 开发约定
 
 - 保持 `content/raw/` 内文件只读语义：任何清洗、抽取或转换都输出到新目录，不覆盖原始归档。
