@@ -92,4 +92,5 @@ CI（`.github/workflows/ci.yml`）在推送与 PR 时依次执行格式化检查
 
 - 保持 `content/raw/` 内文件只读语义：任何清洗、抽取或转换都输出到新目录，不覆盖原始归档。
 - 修改迁移逻辑时须同步补充单元测试，并运行 `node scripts/migrate-content.mjs --check` 验证归档完整性。
+- 派生索引只能通过 `node scripts/build-index.mjs` 生成，禁止手工编辑；提交前须通过 `--check` 确认无陈旧产物。
 - 每次里程碑更新同步维护 `CHANGELOG.md`。
